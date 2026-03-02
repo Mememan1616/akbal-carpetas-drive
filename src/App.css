@@ -1,0 +1,1859 @@
+:root {
+  /* --- PALETA DE COLORES PREMIUM --- */
+  --akbal-gold: #D4AF37;
+  --akbal-gold-hover: #b8962e;
+  --akbal-gold-soft: rgba(212, 175, 55, 0.12);
+
+  --akbal-dark: #2D2D2D;
+  /* Gunmetal Profundo */
+  --akbal-dark-hover: #3A3A3A;
+
+  --text-primary: #1F2937;
+  --text-secondary: #6B7280;
+  --text-light: #F9FAFB;
+
+  --bg-body: #F3F4F6;
+  --bg-white: #FFFFFF;
+
+  --sidebar-width: 280px;
+  --header-height: 70px;
+  --radius-card: 16px;
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.02);
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-body) !important;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  font-size: 0.95rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--akbal-dark);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.sidebar-logo {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Simulación del Logo usando Texto para la demo (puedes poner tu img aquí) */
+.logo-text {
+  font-family: 'Outfit', sans-serif;
+  color: var(--akbal-gold);
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  font-weight: 300;
+  margin: 0;
+}
+
+.logo-sub {
+  color: #9CA3AF;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+
+.company-section {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.company-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--akbal-gold), #9e8227);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+.company-info h4 {
+  color: var(--text-light);
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.company-info p {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+/* Navegación */
+.nav-menu {
+  padding: 1.5rem 1rem;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Estilo del scrollbar para el nav-menu */
+.nav-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.nav-menu::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.nav-menu::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+}
+
+.nav-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.5);
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.5rem;
+  color: #9CA3AF;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  transform: translateX(5px);
+}
+
+.nav-item i {
+  font-size: 1.25rem;
+  width: 24px;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+/* ESTADO ACTIVO */
+.nav-item.active {
+  background: linear-gradient(90deg, var(--akbal-gold-soft) 0%, transparent 100%);
+  color: var(--akbal-gold);
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 3px;
+  background: var(--akbal-gold);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 10px var(--akbal-gold);
+}
+
+.nav-item.active i {
+  color: var(--akbal-gold);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.nav-item-badge {
+  margin-left: auto;
+  background: var(--akbal-gold);
+  color: #111;
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* --- MAIN LAYOUT --- */
+.main-content {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: var(--header-height);
+  background: rgb(235, 235, 235);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.content-wrapper {
+  padding: 2.5rem;
+  flex: 1;
+}
+
+/* --- COMPONENTES UI --- */
+.card-custom {
+  background: var(--bg-white);
+  border-radius: var(--radius-card);
+  padding: 2rem;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 2rem;
+  transition: transform 0.3s ease;
+  height: 100%;
+}
+
+.card-custom:hover {
+  transform: translateY(-4px);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+/* Botones Dorados */
+.btn-gold {
+  background: linear-gradient(135deg, var(--akbal-gold), var(--akbal-gold-hover));
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 15px rgba(212, 175, 55, 0.35);
+  color: white;
+}
+
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid #E5E7EB;
+  background: white;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.btn-icon:hover {
+  border-color: var(--akbal-gold);
+  color: var(--akbal-gold);
+  background: var(--akbal-gold-soft);
+}
+
+/* --- VISTA: DASHBOARD --- */
+
+/* Banner Inferior (Requerimiento Específico) */
+.banner-hero {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: url('https://www.akbalsc.com/images/slider/3.jpg?auto=format&fit=crop&q=80') center/cover;
+  color: white;
+  padding: 4rem 3rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Overlay Geométrico Moderno (Estilo Akbal) */
+.banner-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(110deg, rgba(45, 45, 45, 0.95) 0%, rgba(45, 45, 45, 0.85) 50%, rgba(212, 175, 55, 0.6) 100%);
+  z-index: 1;
+}
+
+.banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.banner-content h2 {
+  color: var(--akbal-gold);
+  font-weight: 400;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+/* Tarjeta CTA Oscura */
+.card-dark {
+  background: linear-gradient(145deg, #3A3A3A, #2D2D2D);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-dark::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* --- VISTA: CARGA --- */
+.upload-zone {
+  border: 2px dashed #D1D5DB;
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  background: #F9FAFB;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.upload-zone:hover {
+  border-color: var(--akbal-gold);
+  background: #fffcf0;
+}
+
+/* --- UTILS --- */
+.view-section {
+  width: 100%;
+  animation: fadeIn 0.4s ease;
+}
+
+.view-section.active-view {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Iconos de archivo */
+.doc-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+}
+
+.bg-pdf {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.bg-xls {
+  background: #F0FDF4;
+  color: #16A34A;
+}
+.bg-word {
+  background: #FEF2F2;
+  color: #0b03e6;
+}
+
+.bg-img {
+  background: #F0FDF4;
+  color: #ff6f00;
+}
+.bg-light{
+  background: #F0FDF4;
+  color: #3a3b3b;
+}
+
+/* Responsivo */
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .topbar {
+    padding: 0 1rem;
+  }
+}
+
+.alert {
+  /* Quitamos el important blanco para que acepte colores */
+  /* background-color: #ffffff !important; <-- ELIMINADO */
+
+  border: none !important;
+  /* Quitamos bordes grises feos */
+  border-radius: 12px !important;
+  /* Bordes más redondeados */
+  padding: 1.25rem 1.5rem !important;
+  /* Más espacio interno */
+
+  /* Sombra sutil */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+  /* Barra lateral gruesa y bonita */
+  border-left: 5px solid transparent !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Alerta Amarilla (Recordatorio Fiscal) */
+.alert-warning {
+  background-color: #FFFBEB !important;
+  /* Fondo crema */
+  border-left-color: var(--akbal-gold) !important;
+  /* Barra dorada */
+  color: #92400E !important;
+  /* Texto café */
+}
+
+.alert-warning i {
+  color: var(--akbal-gold);
+  font-size: 1.2rem;
+}
+
+/* Alerta Azul (Documento Requerido) */
+.alert-info {
+  background-color: #EFF6FF !important;
+  /* Fondo azul muy claro */
+  border-left-color: #3B82F6 !important;
+  /* Barra azul */
+  color: #1E40AF !important;
+  /* Texto azul oscuro */
+}
+
+.alert-info i {
+  color: #3B82F6;
+  font-size: 1.2rem;
+}
+
+.card-custom {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* Animación suave */
+}
+
+.card-custom:hover {
+  transform: translateY(-5px);
+  /* Se mueve hacia arriba */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  /* La sombra crece */
+  border-color: rgba(212, 175, 55, 0.3);
+  /* Borde dorado muy sutil al pasar el mouse */
+}
+
+/* Botones de acción en tablas */
+.table .btn-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background-color: #F9FAFB;
+  border: 1px solid #E5E7EB;
+}
+
+.table .btn-sm:hover {
+  background-color: var(--akbal-gold);
+  color: white !important;
+  border-color: var(--akbal-gold);
+}
+
+/* El botón de borrar (rojo) al hacer hover */
+.table .text-danger:hover {
+  background-color: #DC2626;
+  border-color: #DC2626;
+}
+
+
+
+/* --- LISTAS DE DOCUMENTOS --- */
+.doc-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+
+.doc-item:hover {
+  background-color: #F9FAFB;
+}
+
+/* Iconos de archivo */
+.doc-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  font-size: 1.1rem;
+}
+
+.bg-pdf {
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.bg-xls {
+  background: #F0FDF4;
+  color: #16A34A;
+}
+
+/* --- UTILS --- */
+.view-section {
+  width: 100%;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .topbar {
+    padding: 1rem;
+  }
+
+  .content-wrapper {
+    padding: 1.5rem 1rem;
+  }
+
+  .banner-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .banner-content {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* src/App.css */
+
+/* Estilo para las dos zonas de carga */
+.upload-zone-small {
+  padding: 1rem !important;
+  text-align: center;
+  border: 1px dashed #D1D5DB;
+  border-radius: var(--radius-card);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  background-color: var(--bg-white);
+}
+
+.upload-zone-small:hover {
+  /* Usar el color suave de Akbal Gold que ya tienes */
+  background-color: var(--akbal-gold-soft) !important;
+  border-color: var(--akbal-gold);
+}
+
+.upload-zone-small i {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+/* Botón Hamburguesa (Solo visible en móvil) */
+.mobile-toggle-btn {
+  display: none;
+  /* Oculto en escritorio */
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: color 0.3s;
+}
+
+.mobile-toggle-btn:hover {
+  color: var(--akbal-gold);
+}
+
+/* Overlay para oscurecer el fondo cuando el menú está abierto */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  /* Justo debajo del sidebar (z-index 1000) */
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.show {
+  display: block;
+}
+
+/* --- RESPONSIVIDAD (Media Queries) --- */
+@media (max-width: 992px) {
+
+  /* Mostrar botón de menú */
+  .mobile-toggle-btn {
+    display: block;
+  }
+
+  /* Ajustar Sidebar */
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px;
+    /* Un poco más angosto en móvil */
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    /* Sombra más fuerte */
+  }
+
+  /* Ajustar contenido principal */
+  .main-content {
+    margin-left: 0;
+  }
+
+  /* Reducir padding del contenedor para ganar espacio */
+  .content-wrapper {
+    padding: 1.25rem 1rem;
+    /* Menos padding lateral */
+  }
+
+  .topbar {
+    padding: 0.5rem 1rem;
+    /* Topbar más compacto */
+  }
+
+  /* Forzar que las columnas se apilen (Si usas Flexbox en el Dashboard) */
+  .dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Ajuste de tarjetas para que ocupen todo el ancho */
+  .card-custom {
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+/* src/App.css */
+
+/* Botón Flotante de Soporte */
+.btn-float-support {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #00bfa5;
+  /* El verde que te gustó */
+  color: white;
+  border-radius: 50%;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 1050;
+  /* Por encima de todo */
+  transition: all 0.3s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Efecto Hover: Crece un poco */
+.btn-float-support:hover {
+  background-color: #00a891;
+  transform: scale(1.1);
+  color: white;
+}
+
+/* Animación de Pulso Continuo */
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 191, 165, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 15px rgba(0, 191, 165, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 191, 165, 0);
+  }
+}
+
+.btn-float-support {
+  animation: pulse-green 2s infinite;
+}
+
+
+/* Dropdown container */
+.nav-item-dropdown {
+  position: relative;
+}
+
+.nav-item-dropdown>.nav-item {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+}
+
+.nav-item-dropdown>.nav-item:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.nav-item-dropdown>.nav-item.active {
+  background: rgba(212, 175, 55, 0.2);
+  border-left: 3px solid #d4af37;
+}
+
+/* Submenu */
+.nav-submenu {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 8px 0;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+.nav-submenu .nav-item {
+  padding: 10px 20px 10px 45px;
+  font-size: 0.9rem;
+}
+
+.nav-subitem {
+  padding: 10px 20px 10px 45px;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.ms-auto {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+
+/* Dropdown container */
+.nav-item-dropdown {
+  position: relative;
+}
+
+.nav-item-dropdown>.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  transition: all 0.3s ease;
+  color: #d4af37;
+}
+
+.nav-item-dropdown>.nav-item:hover {
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.nav-item-dropdown>.nav-item.active {
+  background: rgba(212, 175, 55, 0.2);
+  border-left: 3px solid #d4af37;
+}
+
+.nav-item-dropdown>.nav-item i {
+  margin-right: 10px;
+}
+
+.nav-item-dropdown>.nav-item .ms-auto {
+  margin-left: auto;
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+/* Submenu */
+.nav-submenu {
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 2px solid rgba(212, 175, 55, 0.3);
+  margin-left: 20px;
+  overflow: hidden;
+  animation: slideDown 0.3s ease-out;
+  /* SCROLL INTERNO */
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Estilo del scrollbar para el submenu */
+.nav-submenu::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nav-submenu::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.nav-submenu::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.5);
+  border-radius: 10px;
+}
+
+.nav-submenu::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.7);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+
+  to {
+    opacity: 1;
+    max-height: 600px;
+  }
+}
+
+.nav-submenu .nav-item {
+  padding: 10px 20px 10px 30px;
+  font-size: 0.85rem;
+  border-left: none;
+}
+
+.nav-submenu .nav-item:hover {
+  background: rgba(212, 175, 55, 0.15);
+  padding-left: 35px;
+}
+
+.nav-submenu .nav-item.active {
+  background: rgba(212, 175, 55, 0.25);
+  border-left: 3px solid #d4af37;
+}
+
+.nav-submenu .nav-item i {
+  font-size: 0.8rem;
+  margin-right: 8px;
+  color: #d4af37;
+}
+
+.nav-submenu .nav-item span {
+  max-width: 150px;
+  display: inline-block;
+}
+
+.nav-subitem {
+  padding: 10px 20px 10px 30px;
+  color: #999;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+}
+
+.nav-subitem i {
+  margin-right: 8px;
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-submenu .nav-item span {
+    max-width: 120px;
+  }
+}
+
+/* ========================================
+   ESTILOS PARA DROPDOWN DE MIS DOCUMENTOS - VERSIÓN CORREGIDA
+   ======================================== */
+
+/* Container del dropdown */
+.nav-item-dropdown {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+/* Header principal (Mis Documentos) - GRIS POR DEFECTO */
+.nav-item-dropdown>.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  color: #9CA3AF;
+  /* GRIS por defecto, NO dorado */
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  font-weight: 500;
+}
+
+/* Hover del header */
+.nav-item-dropdown>.nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  transform: translateX(5px);
+}
+
+/* SOLO cuando está activo (estamos en /documentos/*) se pone dorado */
+.nav-item-dropdown>.nav-item.active {
+  background: linear-gradient(90deg, var(--akbal-gold-soft) 0%, transparent 100%);
+  color: var(--akbal-gold);
+  font-weight: 600;
+}
+
+.nav-item-dropdown>.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 3px;
+  background: var(--akbal-gold);
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 10px var(--akbal-gold);
+}
+
+.nav-item-dropdown>.nav-item.active i {
+  color: var(--akbal-gold);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.nav-item-dropdown>.nav-item i.bi-folder {
+  font-size: 1.25rem;
+  width: 24px;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+.nav-item-dropdown>.nav-item .ms-auto {
+  margin-left: auto;
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+
+/* Submenú */
+.nav-submenu {
+  background: rgba(0, 0, 0, 0.3);
+  border-left: 2px solid rgba(212, 175, 55, 0.4);
+  margin-left: 20px;
+  overflow: hidden;
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 4px;
+  border-radius: 0 8px 8px 0;
+  /* SCROLL INTERNO */
+  max-height: 300px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Estilo del scrollbar para el submenu */
+.nav-submenu::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nav-submenu::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.nav-submenu::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.5);
+  border-radius: 10px;
+}
+
+.nav-submenu::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.7);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    max-height: 600px;
+    transform: translateY(0);
+  }
+}
+
+/* Items del submenú */
+.nav-submenu .nav-item {
+  padding: 0.75rem 1rem 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  color: #9CA3AF;
+  margin-bottom: 0.25rem;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+  font-weight: 400;
+  /* No bold por defecto */
+}
+
+.nav-submenu .nav-item:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--akbal-gold);
+  padding-left: 2rem;
+  transform: none;
+}
+
+/* Estado activo de items del submenú */
+.nav-submenu .nav-item.active {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.15) 0%, transparent 100%);
+  color: var(--akbal-gold);
+  font-weight: 600;
+  border-left: 3px solid var(--akbal-gold);
+  padding-left: calc(1.5rem - 3px);
+}
+
+/* Remover el ::before que causa conflictos */
+.nav-submenu .nav-item.active::before {
+  display: none;
+}
+
+.nav-submenu .nav-item span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* Item de carga (loading) */
+.nav-subitem {
+  padding: 0.75rem 1rem 0.75rem 1.5rem;
+  color: #9CA3AF;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-submenu {
+    margin-left: 15px;
+  }
+
+  .nav-submenu .nav-item {
+    padding: 0.65rem 0.85rem 0.65rem 1.25rem;
+    font-size: 0.85rem;
+  }
+
+  .nav-submenu .nav-item span {
+    max-width: 130px;
+  }
+}
+
+/* ========================================
+   ESTILOS ADICIONALES PARA DOCUMENTS ENHANCED
+   ======================================== */
+
+/* Breadcrumb personalizado */
+.breadcrumb {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+.breadcrumb-item+.breadcrumb-item::before {
+  content: "›";
+  color: #9CA3AF;
+  font-size: 1.2rem;
+}
+
+.breadcrumb-item.active {
+  color: #6B7280;
+}
+
+/* Filtros de categoría */
+.category-filters .btn {
+  border-radius: 20px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.category-filters .btn-outline-secondary {
+  border-color: #E5E7EB;
+  color: #6B7280;
+}
+
+.category-filters .btn-outline-secondary:hover {
+  background-color: #F9FAFB;
+  border-color: #D1D5DB;
+  color: #374151;
+  transform: translateY(-2px);
+}
+
+/* Iconos de archivo adicionales */
+.doc-icon-box.bg-doc {
+  background: #EFF6FF;
+  color: #2563EB;
+}
+
+.doc-icon-box.bg-xml {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.doc-icon-box.bg-file {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+/* Tabla mejorada */
+.table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #6B7280;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.table thead th:hover {
+  color: var(--akbal-gold);
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #FFFBEB;
+  transform: translateX(4px);
+}
+
+/* Badges mejorados */
+.badge {
+  font-weight: 500;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+}
+
+/* Paginación mejorada */
+.pagination {
+  gap: 0.25rem;
+}
+
+.pagination .page-link {
+  border-radius: 8px;
+  border: 1px solid #E5E7EB;
+  color: #6B7280;
+  font-weight: 500;
+  padding: 0.4rem 0.7rem;
+  min-width: 38px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover:not(.disabled) {
+  background-color: #FFFBEB;
+  border-color: var(--akbal-gold);
+  color: var(--akbal-gold);
+  transform: translateY(-2px);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--akbal-gold);
+  border-color: var(--akbal-gold);
+  color: white;
+  box-shadow: 0 4px 6px rgba(212, 175, 55, 0.25);
+}
+
+.pagination .page-item.disabled .page-link {
+  background-color: #F9FAFB;
+  border-color: #E5E7EB;
+  color: #D1D5DB;
+  cursor: not-allowed;
+}
+
+/* Botones de acción en tabla */
+.btn-sm {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-sm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Input de búsqueda mejorado */
+.input-group .form-control:focus {
+  border-color: var(--akbal-gold);
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+}
+
+.input-group-text {
+  border-right: none;
+}
+
+.input-group .form-control {
+  border-left: none;
+}
+
+/* Select mejorado */
+.form-select-sm {
+  border-radius: 8px;
+  border-color: #E5E7EB;
+  font-size: 0.875rem;
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+}
+
+.form-select-sm:focus {
+  border-color: var(--akbal-gold);
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+}
+
+/* Alert personalizado */
+.alert-light {
+  background-color: #FFFBEB;
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+/* Animaciones */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table tbody tr {
+  animation: slideInUp 0.3s ease forwards;
+}
+
+.table tbody tr:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.table tbody tr:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.table tbody tr:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.table tbody tr:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.table tbody tr:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .category-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.5rem;
+  }
+
+  .category-filters::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .category-filters::-webkit-scrollbar-track {
+    background: #F3F4F6;
+    border-radius: 10px;
+  }
+
+  .category-filters::-webkit-scrollbar-thumb {
+    background: var(--akbal-gold);
+    border-radius: 10px;
+  }
+
+  .table {
+    font-size: 0.85rem;
+  }
+
+  .doc-icon-box {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ========================================
+   ESTILOS PARA RAZÓN SOCIAL MODAL
+   ======================================== */
+
+/* Modal Backdrop */
+.modal-backdrop.show {
+  opacity: 0.6;
+  background-color: #000;
+}
+
+/* Modal Content */
+.modal-content {
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Razon Social Card */
+.razon-social-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.razon-social-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(212, 175, 55, 0.03) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.razon-social-card:hover::before {
+  opacity: 1;
+}
+
+.razon-social-card:hover {
+  border-color: var(--akbal-gold) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+}
+
+/* Active Card */
+.razon-social-card:has(.badge.bg-warning) {
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Badge personalizado */
+.badge.bg-warning {
+  background-color: var(--akbal-gold) !important;
+  color: white;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Scrollbar personalizado para el modal */
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--akbal-gold);
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--akbal-gold-hover);
+}
+
+/* Input search en modal */
+.modal-body .input-group .form-control:focus {
+  border-color: var(--akbal-gold);
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+}
+
+/* Animación de los cards */
+.razon-social-card {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+}
+
+.razon-social-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.razon-social-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.razon-social-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.razon-social-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.razon-social-card:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.razon-social-card:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-dialog {
+    margin: 1rem;
+  }
+
+  .modal-body {
+    max-height: 60vh;
+  }
+
+  .razon-social-card {
+    padding: 1rem !important;
+  }
+
+  .razon-social-card h6 {
+    font-size: 0.95rem;
+  }
+
+  .razon-social-card small {
+    font-size: 0.75rem;
+  }
+}
+
+/* ========================================
+   ESTILOS PARA RAZÓN SOCIAL MODAL
+   ======================================== */
+
+/* Modal Backdrop */
+.modal-backdrop.show {
+  opacity: 0.6;
+  background-color: #000;
+}
+
+/* Modal Content */
+.modal-content {
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Razon Social Card */
+.razon-social-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.razon-social-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent 0%, rgba(212, 175, 55, 0.03) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.razon-social-card:hover::before {
+  opacity: 1;
+}
+
+.razon-social-card:hover {
+  border-color: var(--akbal-gold) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+}
+
+/* Active Card */
+.razon-social-card:has(.badge.bg-warning) {
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+}
+
+/* Badge personalizado */
+.badge.bg-warning {
+  background-color: var(--akbal-gold) !important;
+  color: white;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Scrollbar personalizado para el modal */
+.modal-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+  background: #F3F4F6;
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+  background: var(--akbal-gold);
+  border-radius: 10px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--akbal-gold-hover);
+}
+
+/* Input search en modal */
+.modal-body .input-group .form-control:focus {
+  border-color: var(--akbal-gold);
+  box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.15);
+}
+
+/* Animación de los cards */
+.razon-social-card {
+  animation: fadeInUp 0.4s ease forwards;
+  opacity: 0;
+}
+
+.razon-social-card:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.razon-social-card:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.razon-social-card:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.razon-social-card:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.razon-social-card:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.razon-social-card:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-dialog {
+    margin: 1rem;
+  }
+
+  .modal-body {
+    max-height: 60vh;
+  }
+
+  .razon-social-card {
+    padding: 1rem !important;
+  }
+
+  .razon-social-card h6 {
+    font-size: 0.95rem;
+  }
+
+  .razon-social-card small {
+    font-size: 0.75rem;
+  }
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-color: #f0f0f0;
+  }
+
+  50% {
+    background-color: #e0e0e0;
+  }
+
+  100% {
+    background-color: #f0f0f0;
+  }
+}
+
+.skeleton-box {
+  animation: skeleton-loading 1.5s infinite ease-in-out;
+  border-radius: 4px;
+}
+
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Efecto de elevación al pasar el mouse */
+.news-card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Limitar el texto a 2 líneas para mantener uniformidad */
+.text-truncate-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-gold {
+  color: var(--akbal-gold);
+}
+
+/* src/App.css */
+.nav-item-badge-circle {
+  margin-left: auto;
+  /* Empuja el contador a la derecha */
+  background-color: var(--akbal-gold);
+  /* Fondo dorado sólido */
+  color: white;
+  /* Número en color blanco */
+
+  /* --- CLAVES PARA EL CÍRCULO PERFECTO --- */
+  width: 22px;
+  /* Ancho fijo */
+  height: 22px;
+  /* Alto fijo, igual al ancho */
+  border-radius: 50%;
+  /* Esto crea la forma circular exacta */
+  padding: 0;
+  /* Eliminamos el padding que lo deforma */
+  flex-shrink: 0;
+  /* Evita que se aplaste si hay poco espacio */
+  /* --------------------------------------- */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.4s ease;
+}
+
+/* src/App.css */
+
+/* Contenedor de filtros para asegurar alineación */
+.category-filters {
+  padding: 5px 0;
+  display: flex;
+  gap: 10px;
+}
+
+.category-filters .btn {
+  border-radius: 50px;
+  /* Forma de píldora perfecta */
+  padding: 0.6rem 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.25s ease-in-out;
+  border: 1.5px solid transparent;
+  /* Base para el contorno */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* BOTÓN INACTIVO (Mejora de visibilidad) */
+.category-filters .btn-outline-secondary {
+  /* Fondo gris muy suave para que no se pierda en el blanco */
+  background-color: #f8f9fa !important;
+  /* Borde más oscuro (Gris 300) para definición */
+  border-color: #d1d5db !important;
+  color: #4b5563 !important;
+  /* Sombra sutil para dar volumen */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* HOVER (Efecto de enfoque) */
+.category-filters .btn-outline-secondary:hover {
+  background-color: #ffffff !important;
+  border-color: var(--akbal-gold) !important;
+  color: var(--akbal-gold) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+/* BOTÓN ACTIVO (Dorado Akbal) */
+.category-filters .btn-warning {
+  background: linear-gradient(135deg, var(--akbal-gold), #b8962e) !important;
+  border-color: #b8962e !important;
+  color: white !important;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3) !important;
+}
+
+/* Ajuste para que el texto no se vea apretado */
+.category-filters .btn-warning:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+.company-logo{
+  width: 50px;
+  height: 50px;
+}
