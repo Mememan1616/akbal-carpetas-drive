@@ -3,9 +3,9 @@ import { ApiService } from '../services/ApiService';
 // Recibimos las props que mandamos desde el componente padre
 const NotificationsModal = ({ onClose, cantidad, data }) => {
   const handleView = async(file) => {
+      const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
       const result = await ApiService.insertDocumentViewed(file.idRegistroReal);
       console.log('result', result);  
-      const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
       window.open(viewUrl, '_blank');
     };
   return (

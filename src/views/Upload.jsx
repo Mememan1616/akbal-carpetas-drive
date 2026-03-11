@@ -311,7 +311,11 @@ const Upload = () => {
   // ------------------------------------------------------------------
   // MANEJO DE ARCHIVOS LOCALES (DRAG & DROP)
   // ------------------------------------------------------------------
+
+  //tomamos la lista de archivos subidos y los enviamos
+  
   const addNewFiles = (fileList) => {
+    //Recorremos todos los registros, preparamos la data de los registros para enviarla
     const newLocalFiles = Array.from(fileList).map(file => ({
       source: 'local',
       file: file,
@@ -322,10 +326,12 @@ const Upload = () => {
     setFiles(prev => [...prev, ...newLocalFiles]);
   };
 
+  //Cada vez que añadimos un archivo se detona esta funcion y agrega un registro visual
+  //esto permite que el usuario elija varios archivos antes de subirlos
   const handleFileChange = (e) => {
     if (e.target.files) addNewFiles(e.target.files);
   };
-
+//Borra el registro visual del listado de archivos
   const handleDrop = (e) => {
     e.preventDefault();
     setIsDragging(false);
@@ -341,7 +347,7 @@ const Upload = () => {
     e.preventDefault();
     setIsDragging(false);
   };
-
+//Remueve un archivo de la lista
   const removeFile = (index) => setFiles(prev => prev.filter((_, i) => i !== index));
 
   // ------------------------------------------------------------------
@@ -410,7 +416,7 @@ const Upload = () => {
     }
 
     setUploading(false);
-
+    //Creamos la modal que avisa que se subio correctamente
     if (successCount === totalFiles) {
       Swal.fire({
         title: '¡Éxito!',
@@ -420,6 +426,7 @@ const Upload = () => {
       });
       setFiles([]);
       setProgress(0);
+      //Tambien creamos una modal que avisa si hubo algun error
     } else {
       Swal.fire({
         title: 'Atención',
@@ -475,6 +482,7 @@ const Upload = () => {
               </div>
 
               <div className="col-md-6 col-lg-3 mb-3">
+                {/*Es un desplegable de las areas a las que tiene acceso el usuario */}
                 <label className="form-label small fw-bold text-secondary">
                   2. Área de Servicio
                 </label>
@@ -569,9 +577,11 @@ const Upload = () => {
             </div>
 
             <div className="mt-4">
+              {/* Muestra los archivos cargados */}
               {files.map((file, index) => (
                 <div key={index} className="d-flex align-items-center justify-content-between p-3 mb-2 bg-white border rounded">
                   <div className="d-flex align-items-center">
+                    {/* Le asignamos un icono dependiendo del tipo de archivo */}
                     <i className={`bi ${getFileIcon(file)} fs-4 me-3`}></i>
                     <div style={{ overflow: 'hidden' }}>
                       <div className="fw-medium text-truncate" style={{ maxWidth: '300px' }}>

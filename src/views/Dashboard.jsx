@@ -21,6 +21,11 @@ const Dashboard = () => {
         return fileId ? `https://drive.google.com/thumbnail?id=${fileId}&sz=w1000` : defaultImage;
     };
 
+    /**
+     * Función que devuelve el estilo de un icono según el tipo de archivo
+     * @param {string} type - Tipo de archivo (pdf, docx, doc, xlsx, xls, csv, png, jpg, jpeg)
+     * @returns {object} - Objeto con los estilos de icono, fondo y color
+     */
     const getIconStyle = (type) => {
         const cleanType = type ? type.toLowerCase().trim() : 'default';
         const iconConfig = {
@@ -50,6 +55,11 @@ const Dashboard = () => {
             color: config.color
         }
     };
+/**
+ * Obtiene todos los documentos recientes de todos los clientes
+ * 
+ * @returns {Promise<Array>} Un arreglo de documentos
+ */
     const getRecentDocuments = async () => {
         try {
             const catalogs = await ApiService.getCatalogs();
@@ -92,6 +102,7 @@ const Dashboard = () => {
                 const newsResponse = await ApiService.getNews();
                 const data = Array.isArray(newsResponse) ? newsResponse : newsResponse?.data;
                 const docs = await getRecentDocuments();
+                //limitamos los documentos a 5 para mantener el diseño del dashboard
                 setDocs(docs.slice(0, 5));
                 const noticiasNotifications = newsResponse.sort((a, b) => new Date(b.fecha_hora_insercion) - new Date(a.fecha_hora_insercion)).slice(0, 4);
                 const Notifications = {
@@ -126,7 +137,7 @@ const Dashboard = () => {
             </div>
         </div>
     );
-
+    //nos redireecciona a la noticia mas reciente 
     const handleNewsClick = () => {
         if (latestNews?.link && latestNews.link.trim() !== '') {
             window.open(latestNews.link, '_blank', 'noopener,noreferrer');

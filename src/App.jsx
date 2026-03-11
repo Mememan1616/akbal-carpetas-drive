@@ -21,11 +21,12 @@ function App() {
   const [showModal, setShowModal] = useState(false);
   const location = useLocation();
   
-
+//traemos los datos del usuario y los documentos recientes cada vez que se reinicia
   useEffect(() => {
     checkUser();
     getRecentDocuments();
   }, []);
+  //obtener estilo de iconos
   const getIconStyle = (type) => {
     const cleanType = type ? type.toLowerCase().trim() : 'default';
     const iconConfig = {
@@ -55,24 +56,26 @@ function App() {
       color: config.color
     }
   };
-
+//Mandamos a traer los documentos recientes de todos los consultores valiado por la razon social
   const getRecentDocuments = async () => {
     try {
       const catalogs = await ApiService.getCatalogs();
-
       const razonesSocialesId = [];
+      //Tomamos todas las razones sociales
       catalogs.razonesSociales.forEach(rs => {
         razonesSocialesId.push(
           { id_razon_social: rs.id_razon_social }
         );
       })
+      //mandamos a traer los documentos
       const response = await ApiService.getRecentDocuments(razonesSocialesId);
       let data = [];
       response.forEach(doc => {
+        //preparamos la data de los registros para mostrarla
         const style = getIconStyle(doc.tipo_documento);
         data.push({
-          id: doc.id,
-          idRegistroReal: doc.idRegistroReal,
+          id: doc.id, //este es el id de archivo que lo identifica en drive
+          idRegistroReal: doc.idRegistroReal,//este es el id del registro que lo identifica en la base de datos
           razonSocial: doc.razonSocial,
           area: doc.area,
           nombre: doc.nombre, // O el nombre que prefieras
@@ -93,7 +96,7 @@ function App() {
       return [];
     }
   }
-
+//Valisamos que sea un usuario valido
   const checkUser = async () => {
     if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
       console.log("👨‍💻 Modo Desarrollo detectado: Bypass de seguridad activado.");
@@ -137,11 +140,15 @@ function App() {
       </div>
     );
   }
-
+ {/* Si no esta autorizado bloqueamos su acceso */}
   if (!isAuthorized) {
     return <AccessDenied email={userInfo?.email || 'Desconocido'} message={userInfo?.message} />;
   }
 
+/**
+ * Devuelve el título de la página actual en función de la ruta.
+ * @returns {string} El título de la página.
+ */
   const getTitle = () => {
     if (location.pathname === '/') return 'Panel General';
     if (location.pathname === '/cargar') return 'Carga de Documentos';
@@ -167,6 +174,7 @@ function App() {
             </h2>
           </div>
           <div className="d-flex gap-2">
+             {/* Generamos el boton de notificaciones , validando por el numero de documentos recientes no leidos */}
             <button className="btn-icon position-relative"
               onClick={() => setShowModal(true)}>
               <i className="bi bi-bell"></i>
@@ -189,6 +197,7 @@ function App() {
             </button>
           </div>
         </header>
+         {/* Cargamos las rutas de nuestra app */}
         <div className="content-wrapper">
           <Routes>
             <Route path="/" element={<Dashboard user={userInfo} />} />

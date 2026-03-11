@@ -71,6 +71,7 @@ const Documents = () => {
         setDocs(response);
         console.log('Información de la razón social:', razonSocialInfo);
       } else {
+        //tomamo todas las razones sociales  y las mandamos a un arreglo
         const razonesSocialesId = [];
         catalogs.razonesSociales.forEach(rs => {
           razonesSocialesId.push(
@@ -208,7 +209,7 @@ const Documents = () => {
     }));
   };
 
-  const handleDelete = (fileId,registro) => {
+  /*const handleDelete = (fileId,registro) => {
     Swal.fire({
       title: '¿Eliminar documento?',
       text: "No podrás recuperar este archivo.",
@@ -225,7 +226,7 @@ const Documents = () => {
         Swal.fire(response);
       }
     });
-  };
+  };*/
 
   return (
     <div className="view-section">
@@ -342,7 +343,7 @@ const Documents = () => {
                       <div className="d-flex gap-1 justify-content-center">
 
                         <button className="btn btn-sm btn-light" title="Descargar" onClick={() => handleView(doc.id)}><i className="bi bi-download"></i></button>
-                        <button className="btn btn-sm btn-light text-danger" onClick={() => handleDelete(doc)}><i className="bi bi-trash"></i></button>
+                        {/*<button className="btn btn-sm btn-light text-danger" onClick={() => handleDelete(doc)}><i className="bi bi-trash"></i></button>*/}
                       </div>
                     </td>
                   </tr>

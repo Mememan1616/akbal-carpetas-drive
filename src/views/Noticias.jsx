@@ -73,6 +73,7 @@ const Noticias = () => {
         } else if (response && Array.isArray(response.data)) {
             dataToMap = response.data;
         }
+        //Realizamos el mapeo de noticias
 
         if (dataToMap.length > 0) {
           const mappedNews = dataToMap.map(item => ({
@@ -84,6 +85,7 @@ const Noticias = () => {
             date: item.fecha ? new Date(item.fecha).toLocaleDateString('es-MX', { 
               year: 'numeric', month: 'long', day: 'numeric' 
             }) : 'Fecha no disponible',
+            
             externalLink: item.link,
             visto: item.view,//marca si ya se ha visto la noticia
             tag: 'General', // Valor por defecto

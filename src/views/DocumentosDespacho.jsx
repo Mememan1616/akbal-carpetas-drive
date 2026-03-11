@@ -142,10 +142,32 @@ const DocumentosDespacho = () => {
   };
   //tomar la vista
   const handleView = async(file) => {
-    const result = await ApiService.insertDocumentViewed(file.idRegistroReal);
-    console.log('result', result);  
+    /*console.log('file', file);
     const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
     window.open(viewUrl, '_blank');
+    console.log('viewUrl', viewUrl);
+    const result = await ApiService.insertDocumentViewed(file.idRegistroReal);
+    console.log('result', result); */
+    const driveWindow = window.open('about:blank', 'VisorDocumentosDrive');
+      
+      try {
+          // 2. Hacemos la llamada asíncrona a tu API
+          const result = await ApiService.insertDocumentViewed(file.idRegistroReal);
+          console.log('result', result);  
+          
+          // 3. Una vez que la API responde, le asignamos la URL de Drive a la pestaña
+          const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
+          if (driveWindow) {
+              driveWindow.location.href = viewUrl;
+              driveWindow.focus();
+          }
+      } catch (error) {
+          console.error("Error al registrar la vista:", error);
+          // Si tu API falla por alguna razón, cerramos la pestaña en blanco para no confundir al usuario
+          if (driveWindow) {
+              driveWindow.close();
+          }
+      }
   };
 
   // FILTRADO DINÁMICO

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ApiService } from '../services/ApiService';
+//import { NavLink, useLocation } from 'react-router-dom';
 
 const RazonSocialModal = ({ show, onClose, currentRazonSocialId }) => {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ const RazonSocialModal = ({ show, onClose, currentRazonSocialId }) => {
       setLoading(true);
       
       // Datos dummy con tus IDs reales
-      const dummyData = [
+     /* const dummyData = [
         {
           id: '9c54ddab',
           nombre: 'Procesos Integrales Diamante',
@@ -38,9 +39,11 @@ const RazonSocialModal = ({ show, onClose, currentRazonSocialId }) => {
           documentCount: 38,
           lastUpdate: '2025-12-21T15:30:00Z'
         }
-      ];
-      
-      setRazonesSociales(dummyData);
+      ];*/
+      const catologo = await ApiService.getCatalogs();
+      const razonesSociales = catologo.razonesSociales || [];
+      console.log('🔍 Razones sociales cargadas:', razonesSociales);
+      setRazonesSociales(razonesSociales);
     } catch (error) {
       console.error('Error cargando razones sociales:', error);
     } finally {
@@ -49,6 +52,7 @@ const RazonSocialModal = ({ show, onClose, currentRazonSocialId }) => {
   };
 
   const handleSelectRazonSocial = (id) => {
+    console.log('🔍 ID de la razón social seleccionada desde la modal:', id);
     // Determina la ruta de destino basada en la ubicación actual
     if (location.pathname.startsWith('/documentos-despacho')) {
       navigate(`/documentos-despacho/${id}`);
@@ -192,10 +196,10 @@ const RazonSocialModal = ({ show, onClose, currentRazonSocialId }) => {
                     <div
                       key={rs.id}
                       className="razon-social-card mb-3"
-                      onClick={() => handleSelectRazonSocial(rs.id)}
+                      onClick={() => handleSelectRazonSocial(rs.id_razon_social)}
                       style={{
                         cursor: 'pointer',
-                        border: rs.id === currentRazonSocialId ? '2px solid var(--akbal-gold)' : '2px solid #E5E7EB',
+                        border: rs.id_razon_social === currentRazonSocialId ? '2px solid var(--akbal-gold)' : '2px solid #E5E7EB',
                         borderRadius: '12px',
                         padding: '1.25rem',
                         transition: 'all 0.3s ease',

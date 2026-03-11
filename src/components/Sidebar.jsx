@@ -23,6 +23,7 @@ const Sidebar = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     const fetchUser = async () => {
+      //tramos los datos del usuario
       try {
         const userData = await ApiService.getUserInfo();
         const nameParts = (userData.name || 'Usuario').split(' ');
@@ -45,10 +46,12 @@ const Sidebar = ({ isOpen, onClose }) => {
         console.error("Error cargando usuario", error);
       }
     };
+    //se encarga de llamar al servicio que trae la imagen de la empresa
     const getImageOfClient = async () => {
     try {
       const result =await ApiService.getImageOfClient();
       console.log('Imagen obtenida:', result);
+      //enviamos la imagen
       setImageCliente(result);
     } catch (error) {
       console.error('Error al obtener imagen:', error);
@@ -80,6 +83,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     }
   }, [location.pathname],[imageCliente]);
 
+  //traemos las razones sociales que se despegaran en el sidebar
   const fetchRazonesSocialesDetalle = async (ids) => {
     try {
       setLoadingRazones(true);
@@ -115,6 +119,7 @@ const Sidebar = ({ isOpen, onClose }) => {
       <div className="company-section">
         
         <div className="company-avatar">
+          {/* Traemos la imagen de la empresa */}
           <img
           //src="https://img.freepik.com/vector-gratis/vector-degradado-logotipo-colorido-pajaro_343694-1365.jpg?semt=ais_user_personalization&w=740&q=80"
           src={imageCliente?.imageThumbnail}
@@ -129,7 +134,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           <p className="text-truncate" style={{ maxWidth: '180px' }} title={user.email}>{user.email}</p>
         </div>
       </div>
-
+    {/* Aqui se muestra el menu y las opciones de navegación */}
       <div className="nav-menu">
         <NavLink to="/" className={getLinkClass} onClick={handleNavClick} end>
           <i className="bi bi-house-door"></i><span>Inicio</span>
@@ -160,7 +165,8 @@ const Sidebar = ({ isOpen, onClose }) => {
               <NavLink to="/documentos" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`} onClick={handleNavClick} end>
                 <span>Todos</span>
               </NavLink>
-
+            {/* Mostramos las opciones de las razones sociales para filtrar los
+            documentos */}
               {loadingRazones ? (
                 <div className="nav-subitem">
                   <div className="spinner-border spinner-border-sm text-warning me-2"></div>
@@ -186,6 +192,7 @@ const Sidebar = ({ isOpen, onClose }) => {
           >
             <i className="bi bi-building"></i>
             <span>Documentos del Despacho</span>
+            
             {newDespachoCount > 0 && (
               <span className="nav-item-badge-circle ms-2">{newDespachoCount}</span>
             )}
@@ -202,10 +209,12 @@ const Sidebar = ({ isOpen, onClose }) => {
               >
                 <span>Todos</span>
               </NavLink>
-
+               {/* Mostramos las opciones de las razones sociales para filtrar los
+            documentos */}
               {loadingRazones ? (
                 <div className="nav-subitem"><div className="spinner-border spinner-border-sm text-warning me-2"></div><span>Cargando...</span></div>
               ) : (
+                
                 razonesSocialesDetalle.map(razon => (
                   <NavLink
                     key={razon.id}
