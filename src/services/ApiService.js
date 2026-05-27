@@ -6,153 +6,254 @@
  */
 const runGoogle = (serverFunction, params) => {
     return new Promise((resolve, reject) => {
-        console.log(`Llamando a ${serverFunction} con params:`, params);
+
 
         // 1. Detección de entorno local (Desarrollo)
-        /*  if (typeof google === 'undefined' || !google.script) {
-              console.warn(`[DEV] Llamada simulada a backend: ${serverFunction}`);
-  
-              // Simulaciones más realistas para desarrollo
-              if (params.action === 'getUserInfo') {
-                  return resolve({
-                      email: "raul@ptree.com.mx",
-                      name: "Raul Mendoza",
-                      profile: "UC",
-                      authorized: true,
-                      razones_sociales: ["9c54ddab", "a37a5e0a"]
-                  });
-              }
-  
-              if (params.action === 'getNewDespachoCount') {
-                  return resolve({ count: 2 }); // Simulamos que hay 2 archivos nuevos
-              }
-  
-              if (params.action === 'getRazonesSocialesDetalle') {
-                  // Mapeo exacto según tus logs
-                  const db = {
-                      "9c54ddab": { id: "9c54ddab", nombre: "Procesos Integrales Diamante", rfc: "PID123456ABC" },
-                      "a37a5e0a": { id: "a37a5e0a", nombre: "Procesos Integrales Granate", rfc: "PIG789012DEF" }
-                  };
-                  return resolve(params.idsRazonesSociales.map(id => db[id]));
-              }
-  
-              // En ApiService.js -> runGoogle (Simulación DEV)
-              if (params.action === 'getCatalogs') {
-                  return resolve({
-                      success: true,
-                      razonesSociales: [
-                          { id: "9c54ddab", nombre: "Procesos Integrales Diamante" },
-                          { id: "a37a5e0a", nombre: "Procesos Integrales Granate" }
-                      ],
-                      areas: [
-                          { id_area: "a5824gr", nombre: "Contabilidad" },
-                          { id_area: "8dg687d", nombre: "Fiscal" },
-                          { id_area: "v58468s", nombre: "Nóminas" },
-                          { id_area: "f248g6s", nombre: "Auditoría" },
-                          { id_area: "3frws634", nombre: "Legal" },
-                          { id_area: "2fesa584s", nombre: "Administración" },
-                          { id_area: "1de53684", nombre: "Finanzas" },
-                          { id_area: "25sw3a5", nombre: "Tesorería" }
-                      ]
-                  });
-              }
-              
-  
-              if (params.action === 'getCatalogs') {
-                  return resolve({
-                      success: true,
-                      razonesSociales: [
-                          { id_razon_social: '1', nombre: 'Empresa Demo', id_cliente: 'test' }
-                      ],
-                      areas: [
-                          { id_area: '1', nombre: 'Contabilidad', activo: true },
-                          { id_area: '2', nombre: 'Fiscal', activo: true }
-                      ]
-                  });
-              }
-  
-              if (params.action === 'getServicesByArea') {
-                  return resolve([
-                      { id_servicio: '1', nombre: 'Servicio Demo', id_area: params.areaId, activo: true }
-                  ]);
-              }
-  
-              if (params.action === 'getSubservicesByService') {
-                  return resolve([
-                      { id_subservicio: '1', nombre: 'Subservicio Demo', id_servicio: params.serviceId, activo: true }
-                  ]);
-              }
-  
-              if (params.action === 'getNews') {
-                  return resolve({
-                      success: true,
-                      data: [
-                          {
-                              id_noticia: '1',
-                              nombre: 'Noticia Local Demo 1',
-                              link: 'https://google.com',
-                              imagen: '',
-                              fecha: '2025-05-20T12:00:00'
-                          },
-                          {
-                              id_noticia: '2',
-                              nombre: 'Noticia Local Demo 2 (Sin Link)',
-                              link: '',
-                              imagen: '',
-                              fecha: '2025-05-18T09:30:00',
-                              view: true
-                          },
-                          {
-                              id_noticia: '3',
-                              nombre: 'Noticia Local Demo 1',
-                              link: 'https://google.com',
-                              imagen: '',
-                              fecha: '2025-05-20T12:00:00',
-                              view: true
-                          },
-                      ]
-                  });
-              }
-  
-              if (params.action === 'getDocuments') {
-                  // Simular respuesta según RS
-                  return resolve([
-                      { id: '1', servicio: 'Contabilidad', subservicio: 'Estados Financieros', nombre: 'Balance_2024.pdf', fecha: '2024-12-01', tipo: 'pdf', url: '#', downloadUrl: '#' }
-                  ]);
-              }
-  
-              if (params.action === 'getDespachoDocuments') {
-                  return resolve([
-                      {
-                          id: 'd1',
-                          servicio: 'Recursos Humanos',
-                          subservicio: 'Políticas',
-                          nombre: 'Codigo_Etica_2025.pdf',
-                          fecha: '2025-12-22',
-                          tipo: 'pdf',
-                          url: '#',
-                          downloadUrl: '#'
-                      },
-                      {
-                          id: 'd2',
-                          servicio: 'Contabilidad',
-                          subservicio: 'Formatos',
-                          nombre: 'Plantilla_Gastos.xlsx',
-                          fecha: '2025-12-20',
-                          tipo: 'xlsx',
-                          url: '#',
-                          downloadUrl: '#'
-                      }
-                  ]);
-              }
-  
-              if (params.action === 'deleteDocument') {
-                  console.log("Simulando borrado de:", params.fileId);
-                  return resolve({ success: true, message: "Archivo eliminado (Simulado)" });
-              }
-  
-              return reject("Estás en localhost. Haz Build y sube a Apps Script.");
-          }*/
+        if (typeof google === 'undefined' || !google.script) {
+            console.warn(`[DEV] Llamada simulada a backend: ${serverFunction}`);
+
+            // Simulaciones más realistas para desarrollo
+            if (params.action === 'getUserInfo') {
+                return resolve({
+                    email: "raul@ptree.com.mx",
+                    name: "Raul Mendoza",
+                    profile: "UC",
+                    id_cliente: "ab908b02",
+                    authorized: true,
+                    razones_sociales: ["9c54ddab", "a37a5e0a"]
+                });
+            }
+
+            if (params.action === 'getNewDespachoCount') {
+                return resolve({ count: 2 }); // Simulamos que hay 2 archivos nuevos
+            }
+
+            if (params.action === 'getRazonesSocialesDetalle') {
+                // Mapeo exacto según tus logs
+                const db = {
+                    "9c54ddab": { id: "9c54ddab", nombre: "Procesos Integrales Diamante", rfc: "PID123456ABC" },
+                    "a37a5e0a": { id: "a37a5e0a", nombre: "Procesos Integrales Granate", rfc: "PIG789012DEF" }
+                };
+                return resolve(params.idsRazonesSociales.map(id => db[id]));
+            }
+
+            // En ApiService.js -> runGoogle (Simulación DEV)
+            if (params.action === 'getCatalogs') {
+                return resolve({
+                    success: true,
+                    razonesSociales: [
+                        { id: "9c54ddab", nombre: "Procesos Integrales Diamante" },
+                        { id: "a37a5e0a", nombre: "Procesos Integrales Granate" }
+                    ],
+                    areas: [
+                        { id_area: "a5824gr", nombre: "Contabilidad" },
+                        { id_area: "8dg687d", nombre: "Fiscal" },
+                        { id_area: "v58468s", nombre: "Nóminas" },
+                        { id_area: "f248g6s", nombre: "Auditoría" },
+                        { id_area: "3frws634", nombre: "Legal" },
+                        { id_area: "2fesa584s", nombre: "Administración" },
+                        { id_area: "1de53684", nombre: "Finanzas" },
+                        { id_area: "25sw3a5", nombre: "Tesorería" }
+                    ]
+                });
+            }
+
+
+            if (params.action === 'getCatalogs') {
+                return resolve({
+                    success: true,
+                    razonesSociales: [
+                        { id_razon_social: '1', nombre: 'Empresa Demo', id_cliente: 'test' }
+                    ],
+                    areas: [
+                        { id_area: '1', nombre: 'Contabilidad', activo: true },
+                        { id_area: '2', nombre: 'Fiscal', activo: true }
+                    ]
+                });
+            }
+
+            if (params.action === 'getServicesByArea') {
+                return resolve([
+                    { id_servicio: '1', nombre: 'Servicio Demo', id_area: params.areaId, activo: true }
+                ]);
+            }
+
+            if (params.action === 'getSubservicesByService') {
+                return resolve([
+                    { id_subservicio: '1', nombre: 'Subservicio Demo', id_servicio: params.serviceId, activo: true }
+                ]);
+            }
+
+            if (params.action === 'getNews') {
+                return resolve({
+                    success: true,
+                    data: [
+                        {
+                            id_noticia: '1',
+                            nombre: 'Noticia Local Demo 1',
+                            link: 'https://google.com',
+                            imagen: '',
+                            fecha: '2025-05-20T12:00:00'
+                        },
+                        {
+                            id_noticia: '2',
+                            nombre: 'Noticia Local Demo 2 (Sin Link)',
+                            link: '',
+                            imagen: '',
+                            fecha: '2025-05-18T09:30:00',
+                            visto: true
+                        },
+                        {
+                            id_noticia: '3',
+                            nombre: 'Noticia Local Demo 1',
+                            link: 'https://google.com',
+                            imagen: '',
+                            fecha: '2025-05-20T12:00:00',
+                            visto: true
+                        },
+                    ]
+                });
+            }
+
+            if (params.action === 'getDocuments') {
+                // Simular respuesta según RS
+                return resolve([
+                    { id: '1', servicio: 'Contabilidad', subservicio: 'Estados Financieros', nombre: 'Balance_2024.pdf', fecha: '2024-12-01', tipo: 'pdf', url: '#', downloadUrl: '#' }
+                ]);
+            }
+
+            if (params.action === 'getDespachoDocuments') {
+                return resolve([
+                    {
+                        id: 'd1',
+                        servicio: 'Recursos Humanos',
+                        subservicio: 'Políticas',
+                        nombre: 'Codigo_Etica_2025.pdf',
+                        fecha: '2025-12-22',
+                        tipo: 'pdf',
+                        url: '#',
+                        downloadUrl: '#'
+                    },
+                    {
+                        id: 'd2',
+                        servicio: 'Contabilidad',
+                        subservicio: 'Formatos',
+                        nombre: 'Plantilla_Gastos.xlsx',
+                        fecha: '2025-12-20',
+                        tipo: 'xlsx',
+                        url: '#',
+                        downloadUrl: '#'
+                    }
+                ]);
+            }
+
+            if (params.action === 'getAllAnios') {
+                return resolve([
+                    { id_anio: '1', anio: '2023' },
+                    { id_anio: '2', anio: '2024' },
+                    { id_anio: '3', anio: '2025' }
+                ]);
+            }
+
+            if (params.action === 'getAllTicketsByCliente') {
+                return resolve({
+                    success: true,
+                    data: [
+                        {
+                            id_ticket: '6a5ff6cf',
+                            estatus: 'Abierto',
+                            fecha_hora_insercion: '2026-05-08T00:28:07.000Z',
+                            id_area: 'Sistemas',
+                            consultor: 'Marisol Carreón',
+                            activo: true,
+                            solicitud_cliente: 'Ayuda esto es una prueba',
+                            respuesta: '',
+                            usuario_inserto: 'jmesta1@akbalsc.com'
+                        },
+                        {
+                            id_ticket: '7b2ee1af',
+                            estatus: 'Cerrado',
+                            fecha_hora_insercion: '2026-05-01T10:15:00.000Z',
+                            id_area: 'RH',
+                            consultor: 'Juan Mesta',
+                            activo: false,
+                            solicitud_cliente: 'Solicitud de vacaciones',
+                            respuesta: 'Aprobadas',
+                            usuario_inserto: 'user2@akbalsc.com'
+                        },
+                        {
+                            id_ticket: '3c8ff2dd',
+                            estatus: 'Abierto',
+                            fecha_hora_insercion: '2026-05-10T14:30:00.000Z',
+                            id_area: 'Mantenimiento',
+                            consultor: 'Roberto Silva',
+                            activo: true,
+                            solicitud_cliente: 'Fuga de agua en baño oficina 4',
+                            respuesta: '',
+                            usuario_inserto: 'admin@akbalsc.com'
+                        }
+                    ]
+                });
+            }
+
+            if (params.action === 'getConsultores') {
+                return resolve({
+                    success: true,
+                    data: [
+                        {
+                            fecha_hora_insercion:"2026-04-23T20:57:44.000Z",
+                            usuario_modifico:"paola@ptree.com.mx",
+                            usuario_inserto:"paola@ptree.com.mx",
+                            fotografia:"usuarios_Images/asalcedo1@akbalsc.com.fotografia.185840.png",
+                            telefono:4325252.0,
+                            id_sucursal:"",
+                            id_area:"1de53684, a5824gr , 8dg687d , v58468s , f248g6s , 3frws634 , 2fesa584s , 1de53684",
+                            fecha_hora_modificacion:"2026-04-23T20:57:44.000Z",
+                            activo:true,
+                            id_usuario:"asalcedo1@akbalsc.com",
+                            id_cliente:"405328ed , ab908b02 , e84f8ffd , 3373f0b2 , 07ac16a9 , c623d902 , e956dc1b , 0bd73819",
+                            nombre:"A. Salcedo",
+                            id_razon_social:"eb840895 , 312bd0bc , 9c54ddab , a37a5e0a , f2407ca9 , 93c3654a , b85b0087 , 6b550f51 , c585b86a , e64a3a4f , 0bd390f3 , 89050f63 , 3e49b6bc",
+                            perfil:"UA"
+                        },
+                        {
+                            fecha_hora_insercion:"2026-04-23T20:57:44.000Z",
+                            usuario_modifico:"paola@ptree.com.mx",
+                            usuario_inserto:"paola@ptree.com.mx",
+                            fotografia:"usuarios_Images/asalcedo1@akbalsc.com.fotografia.185840.png",
+                            telefono:4325252.0,
+                            id_sucursal:"",
+                            id_area:"1de53684, a5824gr , 8dg687d , v58468s , f248g6s , 3frws634 , 2fesa584s , 1de53684",
+                            fecha_hora_modificacion:"2026-04-23T20:57:44.000Z",
+                            activo:true,
+                            id_usuario:"Juan@akbalsc.com",
+                            id_cliente:"0bd73819",
+                            nombre:"Juan Mesta",
+                            id_razon_social:"eb840895 , 312bd0bc , 9c54ddab , a37a5e0a , f2407ca9 , 93c3654a , b85b0087 , 6b550f51 , c585b86a , e64a3a4f , 0bd390f3 , 89050f63 , 3e49b6bc",
+                            perfil:"UA"
+                        },
+                         {
+                            fecha_hora_insercion:"2026-04-23T20:57:44.000Z",
+                            usuario_modifico:"paola@ptree.com.mx",
+                            usuario_inserto:"paola@ptree.com.mx",
+                            fotografia:"usuarios_Images/asalcedo1@akbalsc.com.fotografia.185840.png",
+                            telefono:4325252.0,
+                            id_sucursal:"",
+                            id_area:"3frws634 , 2fesa584s , 1de53684",
+                            fecha_hora_modificacion:"2026-04-23T20:57:44.000Z",
+                            activo:true,
+                            id_usuario:"alex@akbalsc.com",
+                            id_cliente:"0bd73819",
+                            nombre:"Alex",
+                            id_razon_social:"eb840895 , 312bd0bc , 9c54ddab , a37a5e0a , f2407ca9 , 93c3654a , b85b0087 , 6b550f51 , c585b86a , e64a3a4f , 0bd390f3 , 89050f63 , 3e49b6bc",
+                            perfil:"UA"
+                        }
+                    ]
+                });
+            }
+
+            return reject("Estás en localhost. Haz Build y sube a Apps Script.");
+        }
 
         // 2. Verificar que google.script.run existe
         if (!google.script || !google.script.run) {
@@ -162,13 +263,13 @@ const runGoogle = (serverFunction, params) => {
             return;
         }
 
-        console.log('google.script.run disponible, iniciando llamada...');
+
 
         // 3. Crear timeout de seguridad (90 segundos)
         const timeout = setTimeout(() => {
-            console.error('Timeout: La llamada tardó más de 30 segundos');
+            console.error('Timeout: La llamada demasiado segundos');
             reject(new Error('Timeout: El servidor tardó demasiado en responder'));
-        }, 90000);
+        }, 500000);
 
         // 4. Llamada Real a Google Apps Script
         google.script.run
@@ -192,7 +293,7 @@ const runGoogle = (serverFunction, params) => {
 
                     try {
                         const parsed = JSON.parse(response);
-                        console.log('JSON parseado exitosamente:', parsed);
+
                         resolve(parsed);
                         return;
                     } catch (e) {
@@ -218,7 +319,7 @@ const runGoogle = (serverFunction, params) => {
                 }
 
                 // Cualquier otro tipo
-                console.log('Retornando response tal cual:', response);
+
                 resolve(response);
             })
             .withFailureHandler((error) => {
@@ -230,7 +331,7 @@ const runGoogle = (serverFunction, params) => {
             })
         [serverFunction](params);
 
-        console.log('Esperando respuesta del servidor...');
+
     });
 };
 
@@ -246,9 +347,9 @@ export const ApiService = {
     // --- USUARIO ---
     async getUserInfo() {
         try {
-            console.log('Solicitando información del usuario...');
+
             const result = await runGoogle('apiHandler', { action: 'getUserInfo' });
-            console.log('Usuario recibido:', result);
+
             return result;
         } catch (error) {
             console.error('Error en getUserInfo:', error);
@@ -261,13 +362,13 @@ export const ApiService = {
     // 1. Carga Inicial (Razones + Áreas)
     async getCatalogs() {
         try {
-            console.log('Solicitando catálogos iniciales...');
+
             const user = await ApiService.getUserInfo();
             const result = await runGoogle('apiHandler', { action: 'getCatalogs', userEmail: user.email });
 
-            console.log('Catálogos recibidos:', result);
-            console.log('Razones sociales:', result?.razonesSociales?.length || 0);
-            console.log('Áreas:', result?.areas?.length || 0);
+
+
+
 
             return result;
         } catch (error) {
@@ -279,12 +380,12 @@ export const ApiService = {
     // 2. Carga Dinámica de Servicios
     async getServices(areaId) {
         try {
-            console.log('Solicitando servicios para área:', areaId);
+
             const result = await runGoogle('apiHandler', {
                 action: 'getServicesByArea',
                 areaId: areaId
             });
-            console.log('Servicios recibidos:', result?.length || 0);
+
             return result;
         } catch (error) {
             console.error('Error en getServices:', error);
@@ -295,12 +396,12 @@ export const ApiService = {
     // 3. Carga Dinámica de Subservicios
     async getSubservices(serviceId) {
         try {
-            console.log('Solicitando subservicios para servicio:', serviceId);
+
             const result = await runGoogle('apiHandler', {
                 action: 'getSubservicesByService',
                 serviceId: serviceId
             });
-            console.log('Subservicios recibidos:', result?.length || 0);
+
             return result;
         } catch (error) {
             console.error('Error en getSubservices:', error);
@@ -313,12 +414,13 @@ export const ApiService = {
     /**
      * Obtiene documentos de una Razón Social específica o todos los del cliente
      */
-    async getDocuments(razonSocial) {
+    async getDocuments(razonSocial, tableName) {
         try {
-            console.log(`Solicitando documentos para RS: ${razonSocial || 'Todas'}`);
+
             const result = await runGoogle('apiHandler', {
                 action: 'getDocuments',
-                razonSocial: razonSocial
+                razonSocial: razonSocial,
+                tableName: tableName
             });
             return result || [];
         } catch (error) {
@@ -329,11 +431,11 @@ export const ApiService = {
 
     async getAllDocuments() {
         try {
-            console.log(`Solicitando documentos Todas`);
+
             const result = await runGoogle('apiHandler', {
                 action: 'getAllDocuments'
             });
-            console.log('Documentos recibidos:', result?.length || 0);
+
             return result || [];
         } catch (error) {
             console.error('Error en getDocuments:', error);
@@ -344,10 +446,14 @@ export const ApiService = {
     /**
      * Obtiene los documentos internos del despacho (Políticas, Formatos, etc.)
      */
-    async getDespachoDocuments(razonSocial) {
+    async getDespachoDocuments(razonSocial, tableName) {
         try {
-            console.log('Solicitando documentos del despacho...');
-            const result = await runGoogle('apiHandler', { action: 'getDespachoDocuments', razonSocial: razonSocial });
+
+            const result = await runGoogle('apiHandler', {
+                action: 'getDespachoDocuments',
+                razonSocial: razonSocial,
+                tableName: tableName
+            });
             return result || [];
         } catch (error) {
             console.error('Error en getDespachoDocuments:', error);
@@ -360,14 +466,15 @@ export const ApiService = {
      * 
      * @returns {Promise<Array>} Un arreglo de documentos
      */
-    async getRecentDocuments(razonSocial) {
+    async getRecentDocuments(razonSocial, tableName) {
         try {
-            console.log(`Solicitando documentos Todas`);
+
             const result = await runGoogle('apiHandler', {
                 action: 'getRecentDocuments',
-                razonSocial: razonSocial
+                razonSocial: razonSocial,
+                tableName: tableName
             });
-            console.log('Documentos recibidos:', result?.length || 0);
+
             return result || [];
         } catch (error) {
             console.error('Error en getDocuments:', error);
@@ -392,7 +499,7 @@ export const ApiService = {
      */
     async deleteDocument(file) {
         try {
-            console.log('Solicitando eliminación de documento:', file);
+
             const result = await runGoogle('apiHandler', {
                 action: 'deleteDocument',
                 file: file,
@@ -421,7 +528,7 @@ export const ApiService = {
     async markNewsAsViewed(id_noticia) {
         try {
             // Enviamos laacción 'markNewsAsViewed' al apiHandler del Backend
-            console.log('Solicitando marcar noticia como vista:', id_noticia);
+
             const result = await runGoogle('apiHandler', { action: 'markNewsAsViewed', id_noticia });
             return result;
         } catch (error) {
@@ -430,9 +537,19 @@ export const ApiService = {
             return { success: false, error: error.message };
         }
     },
+
+    async getNoticiasVistas() {
+        try {
+            const result = await runGoogle('apiHandler', { action: 'getNoticiasVistas' });
+            return result;
+        } catch (error) {
+            console.error('Error en getNoticiasVistas:', error);
+            return { success: false, error: error.message };
+        }
+    },
     // --- CARGA Y ARCHIVOS ---
     async uploadFile(file, metadata) {
-        console.log('Metadata:', metadata);
+
         try {
             const base64 = await toBase64(file);
             const payload = {
@@ -440,10 +557,11 @@ export const ApiService = {
                 fileData: base64,
                 fileName: file.name,
                 mimeType: file.type,
+                email: metadata.email,
+                id_cliente: metadata.id_cliente,
                 metadata: metadata
-
             };
-            console.log("payload", payload);
+
             const result = await runGoogle('apiHandler', payload);
             return result;
         } catch (error) {
@@ -451,7 +569,7 @@ export const ApiService = {
             throw error;
         }
     },
-    
+
     async getRazonesSocialesDetalle(idsRazonesSociales) {
         try {
 
@@ -467,26 +585,7 @@ export const ApiService = {
         }
     },
 
-    async getNewDespachoCount() {
-        try {
-            const result = await runGoogle('apiHandler', { action: 'getNewDespachoCount' });
-            return result.count || 0;
-        } catch (error) {
-            console.error('Error al obtener contador:', error);
-            return 0;
-        }
-    },
-
-    async getNotifications() {
-        try {
-            const result = await runGoogle('apiHandler', { action: 'getNotifications' });
-            return result;
-        } catch (error) {
-            console.error('Error al obtener contador:', error);
-            return 0;
-        }
-    },
-    async getImageOfClient(){
+    async getImageOfClient() {
         try {
             const result = await runGoogle('apiHandler', { action: 'getImageOfClient' });
             return result;
@@ -494,18 +593,76 @@ export const ApiService = {
             console.error('Error al obtener contador:', error);
             return 0;
         }
+    },
+
+    async getAllAnios() {
+        try {
+
+            const result = await runGoogle('apiHandler', { action: 'getAllAnios' });
+
+            return result || [];
+        } catch (error) {
+            console.error('Error en getAllAnios:', error);
+            throw error;
+        }
+    },
+    // --- MESA DE AYUDA ---
+
+    async getAllTicketsByCliente(id_cliente) {
+        try {
+            console.log("Llamando a getAllTicketsByCliente");
+            console.log("Obteniendo tickets para el cliente:", id_cliente);
+            const result = await runGoogle('apiHandler', { action: 'getAllTicketsByCliente', id_cliente });
+
+            return result || [];
+        } catch (error) {
+            console.error('Error en getAllTicketsByCliente:', error);
+            throw error;
+        }
+    },
+    async insertTicket(data) {
+        try {
+
+            const result = await runGoogle('apiHandler', { action: 'insertTicket', data });
+
+            return result || [];
+        } catch (error) {
+            console.error('Error en insertTicket:', error);
+            throw error;
+        }
+    },
+    async getConsultores() {
+        try {
+            console.log("Llamando a getConsultores");
+            const result = await runGoogle('apiHandler', { action: 'getConsultores' });
+
+            return result || [];
+        } catch (error) {
+            console.error('Error en getConsultores:', error);
+            throw error;
+        }
+    },
+    async insertEncuestaSatisfaccion(data) {
+        try {
+            console.log("Llamando a insertEncuestaSatisfaccion");
+            const result = await runGoogle('apiHandler', { action: 'insertEncuestaSatisfaccion', data });
+            return result || [];
+        } catch (error) {
+            console.error('Error en insertEncuestaSatisfaccion:', error);
+            throw error;
+        }
     }
-    
-    
+
+
 };
 
 // Exponer para debug en consola
 window.ApiService = ApiService;
 window.testGetCatalogs = async () => {
-    console.log('Test manual de getCatalogs...');
+
     try {
         const result = await ApiService.getCatalogs();
-        console.log('Test exitoso:', result);
+
         return result;
     } catch (error) {
         console.error('Test falló:', error);
@@ -513,4 +670,4 @@ window.testGetCatalogs = async () => {
     }
 };
 
-console.log('ApiService cargado. Puedes probar con: window.testGetCatalogs()');
+

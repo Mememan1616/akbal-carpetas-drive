@@ -1,13 +1,15 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { ApiService } from '../services/ApiService';
+import { useApp } from '../context/AppContext';
+
 // Recibimos las props que mandamos desde el componente padre
 const NotificationsModal = ({ onClose, cantidad, data }) => {
-  const handleView = async(file) => {
-      const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
-      const result = await ApiService.insertDocumentViewed(file.idRegistroReal);
-      console.log('result', result);  
-      window.open(viewUrl, '_blank');
-    };
+  const { markAsViewed } = useApp();
+
+  const handleView = (file) => {
+    const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
+    window.open(viewUrl, '_blank');
+    // Registramos que fue visto en segundo plano
+    markAsViewed(file.id, file.idRegistroReal);
+  };
   return (
     // Fondo oscuro semi-transparente
     <div className="modal show d-block" style={{ backgroundColor: 'rgba(150, 133, 1, 0.5)' }} tabIndex="-1">

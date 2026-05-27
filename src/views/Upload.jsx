@@ -3,6 +3,7 @@ import Select from 'react-select';
 import Swal from 'sweetalert2';
 import PageHeader from '../components/PageHeader';
 import { ApiService } from '../services/ApiService';
+import { useApp } from '../context/AppContext';
 
 // --- CONSTANTE PARA VALOR POR DEFECTO ---
 const DEFAULT_OPTION = {
@@ -12,6 +13,8 @@ const DEFAULT_OPTION = {
 };
 
 const Upload = () => {
+  const { catalogs, userInfo, addToUploadQueue, loading: contextLoading } = useApp();
+
   // --- ESTADOS ---
   const [pickerLoaded, setPickerLoaded] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
@@ -25,12 +28,23 @@ const Upload = () => {
   // Opciones para los selectores
   const [razonesSociales, setRazonesSociales] = useState([]);
   const [areas, setAreas] = useState([]);
+  const [anios, setAnios] = useState([]);
+  const [meses, setMeses] = useState([
+    { value: "01", label: "Enero" }, { value: "02", label: "Febrero" },
+    { value: "03", label: "Marzo" }, { value: "04", label: "Abril" },
+    { value: "05", label: "Mayo" }, { value: "06", label: "Junio" },
+    { value: "07", label: "Julio" }, { value: "08", label: "Agosto" },
+    { value: "09", label: "Septiembre" }, { value: "10", label: "Octubre" },
+    { value: "11", label: "Noviembre" }, { value: "12", label: "Diciembre" }
+  ]);
   const [servicios, setServicios] = useState([]);
   const [subservicios, setSubservicios] = useState([]);
 
   // Valores seleccionados
   const [selectedRazon, setSelectedRazon] = useState(null);
   const [selectedArea, setSelectedArea] = useState(null);
+  const [selectedAnio, setSelectedAnio] = useState(null);
+  const [selectedMes, setSelectedMes] = useState(null);
   const [selectedServicio, setSelectedServicio] = useState(null);
   const [selectedSubservicio, setSelectedSubservicio] = useState(null);
 
@@ -38,27 +52,32 @@ const Upload = () => {
   const [loadingServicios, setLoadingServicios] = useState(false);
   const [loadingSubservicios, setLoadingSubservicios] = useState(false);
 
-  // --- CARGA INICIAL DE CATÁLOGOS ---
+  // --- CARGA INICIAL DESDE CONTEXTO ---
   useEffect(() => {
-    loadInitialCatalogs();
-  }, []);
+    if (catalogs && catalogs.razonesSociales && catalogs.areas) {
+      processCatalogs(catalogs);
+    }
 
-  const loadInitialCatalogs = async () => {
-    try {
-      console.log('Cargando catálogos iniciales...');
-      const data = await ApiService.getCatalogs();
-      console.log('🔍 Respuesta del backend:', data);
-
-      if (!data || data.success === false) {
-        console.error('Error del backend:', data?.error);
-        Swal.fire({
-          icon: 'error',
-          title: 'Error al cargar datos',
-          text: data?.error || 'No se pudieron cargar los catálogos',
-          confirmButtonColor: 'var(--akbal-gold)'
-        });
-        return;
+    // Cargar años al montar
+    const fetchAnios = async () => {
+      try {
+        const data = await ApiService.getAllAnios();
+        const options = data.map(a => ({
+          value: a.id_anio,
+          label: a.anio,
+          data: a
+        }));
+        setAnios(options);
+      } catch (error) {
+        console.error('Error cargando años:', error);
       }
+    };
+    fetchAnios();
+  }, [catalogs]);
+
+  const processCatalogs = (data) => {
+    try {
+
 
       const razonesOptions = Array.isArray(data.razonesSociales)
         ? data.razonesSociales.map(r => ({
@@ -89,22 +108,11 @@ const Upload = () => {
         // Si solo hay un área, la seleccionamos y cargamos sus servicios inmediatamente
         handleAreaChange(areasOptions[0]);
       } else if (areasOptions.length === 0) {
-        Swal.fire({
-          icon: 'warning',
-          title: 'Sin áreas',
-          text: 'No tienes áreas asignadas.',
-          confirmButtonColor: 'var(--akbal-gold)'
-        });
+        console.warn('No hay áreas disponibles para este usuario.');
       }
 
     } catch (error) {
-      console.error('Error cargando catálogos:', error);
-      Swal.fire({
-        icon: 'error',
-        title: 'Error de conexión',
-        html: `<p>No se pudo conectar con el servidor.</p>`,
-        confirmButtonColor: 'var(--akbal-gold)'
-      });
+      console.error('Error procesando catálogos del contexto:', error);
     }
   };
 
@@ -120,7 +128,7 @@ const Upload = () => {
 
     try {
       setLoadingServicios(true);
-      console.log('Cargando servicios para área:', selectedOption.value);
+
 
       const data = await ApiService.getServices(selectedOption.value);
 
@@ -176,7 +184,7 @@ const Upload = () => {
 
     try {
       setLoadingSubservicios(true);
-      console.log('Cargando subservicios para servicio:', selectedOption.value);
+
 
       const data = await ApiService.getSubservices(selectedOption.value);
 
@@ -246,65 +254,65 @@ const Upload = () => {
     if (typeof window.google !== 'undefined' && typeof window.gapi !== 'undefined' && !pickerLoaded) {
       window.gapi.load('picker', () => {
         setPickerLoaded(true);
-        console.log("Google Picker API cargada");
+
       });
     }
   }, [pickerLoaded]);
 
+
+
+  /* const openDropboxPicker = () => {
+     if (!selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio) {
+       Swal.fire({
+         icon: 'warning',
+         title: 'Faltan datos',
+         text: 'Completa todos los campos antes de seleccionar archivos de Drive.',
+         confirmButtonColor: 'var(--akbal-gold)'
+       });
+       return;
+     }
  
-
- /* const openDropboxPicker = () => {
-    if (!selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio) {
-      Swal.fire({
-        icon: 'warning',
-        title: 'Faltan datos',
-        text: 'Completa todos los campos antes de seleccionar archivos de Drive.',
-        confirmButtonColor: 'var(--akbal-gold)'
-      });
-      return;
-    }
-
-    if (!pickerLoaded) {
-      Swal.fire({
-        icon: 'error',
-        title: 'No listo',
-        text: 'La API de Google no ha cargado. Refresca la página.'
-      });
-      return;
-    }
-
-    try {
-      window.Dropbox.choose({
-        // 1. Si el usuario elige un archivo con éxito:
-        success: function (files) {
-          const archivo = files[0];
-          console.log("Archivo elegido:", archivo.name);
-          console.log("Enlace de descarga:", archivo.link);
-
-          // Aquí es donde conectamos con Apps Script.
-          // Si tu React está alojado dentro de Apps Script, se usa google.script.run
-          
-        },
-
-        // 2. Si el usuario cancela:
-        cancel: function () {
-          console.log("El usuario cerró la ventana de Dropbox.");
-        },
-
-        // 3. Configuración:
-        linkType: "direct", // Nos da un enlace temporal de descarga directa
-        multiselect: false  // Solo permite elegir un archivo a la vez
-      });
-
-    } catch (error) {
-      console.error(error);
-      Swal.fire('Error', 'No se pudo abrir el selector de DropBox.', 'error');
-    }
-  }*/
+     if (!pickerLoaded) {
+       Swal.fire({
+         icon: 'error',
+         title: 'No listo',
+         text: 'La API de Google no ha cargado. Refresca la página.'
+       });
+       return;
+     }
+ 
+     try {
+       window.Dropbox.choose({
+         // 1. Si el usuario elige un archivo con éxito:
+         success: function (files) {
+           const archivo = files[0];
 
 
-    // Asegúrate de importar tu ApiService en la parte superior del archivo
-// import { ApiService } from 'ruta/a/tu/ApiService';
+ 
+           // Aquí es donde conectamos con Apps Script.
+           // Si tu React está alojado dentro de Apps Script, se usa google.script.run
+           
+         },
+ 
+         // 2. Si el usuario cancela:
+         cancel: function () {
+
+         },
+ 
+         // 3. Configuración:
+         linkType: "direct", // Nos da un enlace temporal de descarga directa
+         multiselect: false  // Solo permite elegir un archivo a la vez
+       });
+ 
+     } catch (error) {
+       console.error(error);
+       Swal.fire('Error', 'No se pudo abrir el selector de DropBox.', 'error');
+     }
+   }*/
+
+
+  // Asegúrate de importar tu ApiService en la parte superior del archivo
+  // import { ApiService } from 'ruta/a/tu/ApiService';
 
 
 
@@ -313,17 +321,39 @@ const Upload = () => {
   // ------------------------------------------------------------------
 
   //tomamos la lista de archivos subidos y los enviamos
-  
+
   const addNewFiles = (fileList) => {
-    //Recorremos todos los registros, preparamos la data de los registros para enviarla
-    const newLocalFiles = Array.from(fileList).map(file => ({
-      source: 'local',
-      file: file,
-      name: file.name,
-      size: file.size,
-      mimeType: file.type
-    }));
-    setFiles(prev => [...prev, ...newLocalFiles]);
+    const validFiles = [];
+    const rejectedFiles = [];
+
+    Array.from(fileList).forEach(file => {
+      const name = file.name.toLowerCase();
+      // Validación: rechazar archivos comprimidos
+      if (name.endsWith('.zip') || name.endsWith('.rar') || name.endsWith('.7z')) {
+        rejectedFiles.push(file.name);
+      } else {
+        validFiles.push({
+          source: 'local',
+          file: file,
+          name: file.name,
+          size: file.size,
+          mimeType: file.type
+        });
+      }
+    });
+
+    if (rejectedFiles.length > 0) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Archivos comprimidos detectados',
+        text: `No se permite subir archivos .zip ni .rar por cuestiones técnicas. Se han omitido: ${rejectedFiles.join(', ')}`,
+        confirmButtonColor: 'var(--akbal-gold)'
+      });
+    }
+
+    if (validFiles.length > 0) {
+      setFiles(prev => [...prev, ...validFiles]);
+    }
   };
 
   //Cada vez que añadimos un archivo se detona esta funcion y agrega un registro visual
@@ -331,7 +361,7 @@ const Upload = () => {
   const handleFileChange = (e) => {
     if (e.target.files) addNewFiles(e.target.files);
   };
-//Borra el registro visual del listado de archivos
+  //Borra el registro visual del listado de archivos
   const handleDrop = (e) => {
     e.preventDefault();
     setIsDragging(false);
@@ -347,7 +377,7 @@ const Upload = () => {
     e.preventDefault();
     setIsDragging(false);
   };
-//Remueve un archivo de la lista
+  //Remueve un archivo de la lista
   const removeFile = (index) => setFiles(prev => prev.filter((_, i) => i !== index));
 
   // ------------------------------------------------------------------
@@ -356,83 +386,54 @@ const Upload = () => {
   const handleUpload = async () => {
     if (files.length === 0) return;
 
-    if (!selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio) {
+    if (!selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio || !selectedAnio || !selectedMes) {
       Swal.fire({
         icon: 'warning',
         title: 'Faltan datos',
-        text: 'Por favor completa todos los campos antes de procesar archivos.',
+        text: 'Por favor completa todos los campos (incluyendo Año y Mes) antes de procesar archivos.',
         confirmButtonColor: 'var(--akbal-gold)'
       });
       return;
     }
 
-    setUploading(true);
-    setProgress(0);
+    const metadata = {
+      razonSocial: selectedRazon.label,
+      razonSocialId: selectedRazon.value,
+      areaServicio: selectedArea.label,
+      areaId: selectedArea.value,
+      id_cliente: userInfo?.id_cliente,
+      email: userInfo?.email,
+      id_anio: selectedAnio ? selectedAnio.value : null,
+      anio: selectedAnio ? selectedAnio.label : null,
+      mes: selectedMes ? selectedMes.label : null,
+      mesId: selectedMes ? selectedMes.value : null,
+      servicio: selectedServicio.value === DEFAULT_OPTION.value ? null : selectedServicio.label,
+      servicioId: selectedServicio.value === DEFAULT_OPTION.value ? null : selectedServicio.value,
+      subservicio: selectedSubservicio.value === DEFAULT_OPTION.value ? null : selectedSubservicio.label,
+      subservicioId: selectedSubservicio.value === DEFAULT_OPTION.value ? null : selectedSubservicio.value
+    };
 
-    let successCount = 0;
-    const totalFiles = files.length;
+    // Agregamos los archivos a la cola global en el context
+    // Esto permite que el proceso continúe aunque el usuario cambie de vista
+    const filesToQueue = files.filter(f => f.source === 'local').map(f => f.file);
 
-    for (let i = 0; i < totalFiles; i++) {
-      const file = files[i];
+    if (filesToQueue.length > 0) {
+      addToUploadQueue(filesToQueue, metadata);
 
-      // PREPARACIÓN DE METADATA
-      // Si el valor seleccionado es el DEFAULT, enviamos null
-      const metadata = {
-        razonSocial: selectedRazon.label,
-        razonSocialId: selectedRazon.value,
-
-        areaServicio: selectedArea.label,
-        areaId: selectedArea.value,
-
-        servicio: selectedServicio.value === DEFAULT_OPTION.value ? null : selectedServicio.label,
-        servicioId: selectedServicio.value === DEFAULT_OPTION.value ? null : selectedServicio.value,
-
-        subservicio: selectedSubservicio.value === DEFAULT_OPTION.value ? null : selectedSubservicio.label,
-        subservicioId: selectedSubservicio.value === DEFAULT_OPTION.value ? null : selectedSubservicio.value
-      };
-      var ErrorString = "";
-      try {
-        let result = { success: false };
-
-        if (file.source === 'local') {
-          result = await ApiService.uploadFile(file.file, metadata);
-        } else if (file.source === 'drive') {
-          result = await ApiService.copyDriveFile(file.id, file.name, metadata);
-        }
-
-        if (result.success) {
-          successCount++;
-        } else {
-          ErrorString = `Error procesando ${file.name}: ` + result.error;
-          console.error(`Error procesando ${file.name}:`, result.error);
-        }
-
-      } catch (error) {
-        console.error(`Error crítico con ${file.name}:`, error);
-      }
-
-      const newProgress = Math.round(((i + 1) / totalFiles) * 100);
-      setProgress(newProgress);
-    }
-
-    setUploading(false);
-    //Creamos la modal que avisa que se subio correctamente
-    if (successCount === totalFiles) {
       Swal.fire({
-        title: '¡Éxito!',
-        text: `Se procesaron ${successCount} documento(s) correctamente.`,
+        title: 'Subida iniciada',
+        text: `Se han agregado ${filesToQueue.length} archivo(s) a la cola de subida. Puedes navegar por otros módulos mientras el proceso continúa en segundo plano.`,
         icon: 'success',
         confirmButtonColor: 'var(--akbal-gold)'
       });
-      setFiles([]);
-      setProgress(0);
-      //Tambien creamos una modal que avisa si hubo algun error
+
+      setFiles([]); // Limpiamos la lista local de archivos
     } else {
       Swal.fire({
-        title: 'Atención',
-        text: `Se procesaron ${successCount} de ${totalFiles} archivos. ${ErrorString}`,
-        icon: 'warning',
-        confirmButtonColor: '#d33'
+        icon: 'info',
+        title: 'Aviso',
+        text: 'Por el momento solo se admite la subida de archivos locales en segundo plano.',
+        confirmButtonColor: 'var(--akbal-gold)'
       });
     }
   };
@@ -529,15 +530,47 @@ const Upload = () => {
                   noOptionsMessage={() => selectedServicio ? "No hay subservicios en este servicio" : "Selecciona un servicio primero"}
                 />
               </div>
+
+              <div className="col-md-6 col-lg-3 mb-3">
+                <label className="form-label small fw-bold text-secondary">
+                  5. Año
+                </label>
+                <Select
+                  options={anios}
+                  styles={customStyles}
+                  placeholder="Seleccionar año..."
+                  onChange={setSelectedAnio}
+                  value={selectedAnio}
+                  isDisabled={uploading}
+                  isClearable={true}
+                  noOptionsMessage={() => "No hay años disponibles"}
+                />
+              </div>
+
+              <div className="col-md-6 col-lg-3 mb-3">
+                <label className="form-label small fw-bold text-secondary">
+                  6. Mes
+                </label>
+                <Select
+                  options={meses}
+                  styles={customStyles}
+                  placeholder="Seleccionar mes..."
+                  onChange={setSelectedMes}
+                  value={selectedMes}
+                  isDisabled={uploading}
+                  isClearable={true}
+                  noOptionsMessage={() => "No hay meses disponibles"}
+                />
+              </div>
             </div>
 
             {catalogsLoaded && (
               <div className="alert alert-info alert-dismissible fade show small" role="alert">
                 <i className="bi bi-info-circle me-2"></i>
                 <strong>Progreso:</strong> {
-                  [selectedRazon, selectedArea, selectedServicio, selectedSubservicio]
+                  [selectedRazon, selectedArea, selectedServicio, selectedSubservicio, selectedAnio, selectedMes]
                     .filter(Boolean).length
-                }/4 campos completados
+                }/6 campos obligatorios completados
                 <button type="button" className="btn-close" data-bs-dismiss="alert"></button>
               </div>
             )}
@@ -571,9 +604,9 @@ const Upload = () => {
                   />
                 </div>
               </div>
-             
 
-              
+
+
             </div>
 
             <div className="mt-4">
@@ -622,10 +655,10 @@ const Upload = () => {
 
             <button
               className="btn-gold w-100 mt-4"
-              disabled={files.length === 0 || uploading || !selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio}
+              disabled={files.length === 0 || uploading || !selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio || !selectedAnio || !selectedMes}
               onClick={handleUpload}
               style={{
-                opacity: (files.length === 0 || uploading || !selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio) ? 0.6 : 1
+                opacity: (files.length === 0 || uploading || !selectedRazon || !selectedArea || !selectedServicio || !selectedSubservicio || !selectedAnio || !selectedMes) ? 0.6 : 1
               }}
             >
               {uploading ? (

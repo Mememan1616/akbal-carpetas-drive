@@ -42,7 +42,7 @@ const RazonSocialModal = ({ show, onClose, currentRazonSocialId }) => {
       ];*/
       const catologo = await ApiService.getCatalogs();
       const razonesSociales = catologo.razonesSociales || [];
-      console.log('🔍 Razones sociales cargadas:', razonesSociales);
+
       setRazonesSociales(razonesSociales);
     } catch (error) {
       console.error('Error cargando razones sociales:', error);
@@ -52,7 +52,7 @@ const RazonSocialModal = ({ show, onClose, currentRazonSocialId }) => {
   };
 
   const handleSelectRazonSocial = (id) => {
-    console.log('🔍 ID de la razón social seleccionada desde la modal:', id);
+
     // Determina la ruta de destino basada en la ubicación actual
     if (location.pathname.startsWith('/documentos-despacho')) {
       navigate(`/documentos-despacho/${id}`);

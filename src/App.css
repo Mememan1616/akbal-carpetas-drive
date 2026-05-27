@@ -1857,3 +1857,129 @@ h6 {
   width: 50px;
   height: 50px;
 }
+
+/* Animación de Pulso para Documentos Nuevos */
+@keyframes pulse-new {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.badge-new-pulse {
+  animation: pulse-new 2s infinite ease-in-out;
+}
+
+/* --- ESTILOS DE SUBIDA EN SIDEBAR --- */
+.sidebar-upload-section {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.sidebar-upload-section h6 {
+  color: #9CA3AF !important;
+  letter-spacing: 1px;
+}
+
+.upload-item {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: all 0.3s ease;
+}
+
+.upload-item:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.upload-item span {
+  color: #E5E7EB;
+}
+
+.sidebar-upload-section .progress {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  overflow: hidden;
+}
+
+.sidebar-upload-section .progress-bar-animated {
+  animation: progress-bar-stripes 1s linear infinite;
+}
+
+.upload-items-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.upload-items-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.upload-items-list::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 10px;
+}
+/* --- ESTILOS MESA DE AYUDA (SOPORTE) --- */
+.mesa-ayuda-container {
+  --support-gold: #c5a059;
+  --support-gold-light: #e2cfab;
+  --support-gray: #6c757d;
+  --support-light-gray: #f8f9fa;
+}
+
+.mesa-ayuda-container .card-custom {
+  background: white !important;
+  border-radius: 12px !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+  padding: 1.5rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.mesa-ayuda-container .btn-warning, 
+.mesa-ayuda-container .btn-primary {
+  background-color: var(--support-gold) !important;
+  border-color: var(--support-gold) !important;
+  color: white !important;
+}
+
+.mesa-ayuda-container .btn-outline-warning {
+  color: var(--support-gold) !important;
+  border-color: var(--support-gold) !important;
+}
+
+.mesa-ayuda-container .btn-outline-warning:hover {
+  background-color: var(--support-gold) !important;
+  color: white !important;
+}
+
+.mesa-ayuda-container .text-gold {
+  color: var(--support-gold);
+}
+
+.mesa-ayuda-container .nav-tabs .nav-link {
+  color: var(--support-gray) !important;
+  border: none !important;
+  border-bottom: 3px solid transparent !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+}
+
+.mesa-ayuda-container .nav-tabs .nav-link.active {
+  color: var(--support-gold) !important;
+  background: transparent !important;
+  border-bottom: 3px solid var(--support-gold) !important;
+}
+
+.mesa-ayuda-container .badge-status-open {
+  background-color: rgba(197, 160, 89, 0.15) !important;
+  color: var(--support-gold) !important;
+  border: 1px solid var(--support-gold) !important;
+}
+
+.mesa-ayuda-container .badge-status-closed {
+  background-color: #e9ecef !important;
+  color: #6c757d !important;
+  border: 1px solid #ced4da !important;
+}
+
+.mesa-ayuda-container .doc-icon-box.bg-gold-light { 
+  background-color: var(--support-gold-light) !important; 
+  color: white !important; 
+}
