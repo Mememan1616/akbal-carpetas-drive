@@ -328,7 +328,12 @@ const Upload = () => {
 
     Array.from(fileList).forEach(file => {
       const name = file.name.toLowerCase();
+      const isFolder = file.type === "" && !file.name.includes(".");
+      if(isFolder){
+        rejectedFiles.push(file.name);
+      }
       // Validación: rechazar archivos comprimidos
+
       if (name.endsWith('.zip') || name.endsWith('.rar') || name.endsWith('.7z')) {
         rejectedFiles.push(file.name);
       } else {
@@ -345,15 +350,21 @@ const Upload = () => {
     if (rejectedFiles.length > 0) {
       Swal.fire({
         icon: 'error',
-        title: 'Archivos comprimidos detectados',
+        title: 'Archivos comprimidos y/o Carpetas detectados',
         text: `No se permite subir archivos .zip ni .rar por cuestiones técnicas. Se han omitido: ${rejectedFiles.join(', ')}`,
         confirmButtonColor: 'var(--akbal-gold)'
       });
+      resetFileInput(); // Limpiamos el input del HTML
+      return;
     }
 
     if (validFiles.length > 0) {
       setFiles(prev => [...prev, ...validFiles]);
     }
+  };
+  const resetFileInput = () => {
+    const input = document.getElementById('fileInput');
+    if (input) input.value = '';
   };
 
   //Cada vez que añadimos un archivo se detona esta funcion y agrega un registro visual

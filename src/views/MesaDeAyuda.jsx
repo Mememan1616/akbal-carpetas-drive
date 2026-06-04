@@ -38,7 +38,7 @@ const MesaDeAyuda = () => {
     // --- MOCK DATA INITIAL LOAD ---
     useEffect(() => {
         getTickets();
-        getConsultores();
+        //getConsultores();
     }, [userInfo?.id_cliente]);
 
     // Extraer áreas y razones sociales de los catálogos globales
@@ -66,37 +66,7 @@ const MesaDeAyuda = () => {
         return area ? area.nombre : id;
     };
     const filteredConsultores = () => {
-        console.log("Nueva solicitud", newTicket);
-        const area = newTicket.id_area;
-        const cliente = userInfo.id_cliente;
-        const razonSocial = newTicket.id_razon_social;
-        console.log("id_cliente", userInfo);
-        let filtered = consultores.filter(c => {
-            const clientesArray = String(c.id_cliente).split(',').map(id => id.trim());
-            return clientesArray.includes(String(cliente).trim());
-        });
-        if (area || area!='') {
-            filtered = filtered.filter(c => {
-                if (!c.id_area) return false;
-
-                // Creamos un array limpio con las áreas del consultor
-                const areasArray = String(c.id_area).split(',').map(id => id.trim());
-                return areasArray.includes(String(area).trim());
-            });
-        }
-
-        // 3. Filtro opcional por Razón Social (Solo si el select tiene un valor elegido)
-        if (razonSocial || razonSocial!='') {
-            filtered = filtered.filter(c => {
-                if (!c.id_razon_social) return false;
-
-                // Creamos un array limpio con las razones sociales del consultor
-                const razonesArray = String(c.id_razon_social).split(',').map(id => id.trim());
-                return razonesArray.includes(String(razonSocial).trim());
-            });
-        }
-        console.log("Consultores filtrados", filtered);
-        setConsultores(filtered);
+        
     }
 
     const getRazonSocialName = (id) => {
@@ -120,7 +90,7 @@ const MesaDeAyuda = () => {
         }
     };
 
-    const getConsultores = async () => {
+   /* const getConsultores = async () => {
         try {
             const result = await ApiService.getConsultores();
             console.log('Consultores obtenidos:', result);
@@ -129,29 +99,29 @@ const MesaDeAyuda = () => {
         } catch (error) {
             console.error('Error al obtener los consultores:', error);
         }
-    }
+    }*/
     const insertTicket = async () => {
         setIsSubmitting(true);
         try {
             // Buscar el objeto completo del consultor seleccionado
-            const selectedConsultorObj = consultores.find(c =>
+           /* const selectedConsultorObj = consultores.find(c =>
                 c && typeof c === 'object' && (
                     String(c.id_usuario) === String(newTicket.consultor) ||
                     String(c.id_consultor) === String(newTicket.consultor) ||
                     String(c.nombre) === String(newTicket.consultor) ||
                     String(c.correo) === String(newTicket.consultor)
                 )
-            );
+            );*/
 
             const data = {
                 ...newTicket,
                 // Guardar el nombre comercial/legible del consultor en el campo consultor
-                consultor: selectedConsultorObj ? (selectedConsultorObj.nombre || newTicket.consultor) : newTicket.consultor,
+               // consultor: selectedConsultorObj ? (selectedConsultorObj.nombre || newTicket.consultor) : newTicket.consultor,
                 id_cliente: userInfo.id_cliente,
                 usuario_inserto: userInfo.correo,
 
                 // Guardar el id_usuario en correo_consultor
-                correo_consultor: selectedConsultorObj ? (selectedConsultorObj.id_usuario || selectedConsultorObj.correo || selectedConsultorObj.nombre) : newTicket.consultor
+               // correo_consultor: selectedConsultorObj ? (selectedConsultorObj.id_usuario || selectedConsultorObj.correo || selectedConsultorObj.nombre) : newTicket.consultor
             }
             console.log('Insertando ticket:', data);
             const result = await ApiService.insertTicket(data);
@@ -472,7 +442,7 @@ const MesaDeAyuda = () => {
                                                 value={newTicket.id_razon_social}
                                                 onChange={(e) => {
                                                     setNewTicket({ ...newTicket, id_razon_social: e.target.value });
-                                                    filteredConsultores();
+                                                   
                                                 }}
                                             >
                                                 <option value="">Seleccione Razón Social...</option>
@@ -483,7 +453,7 @@ const MesaDeAyuda = () => {
                                                 })}
                                             </select>
                                         </div>
-                                        <div className="col-md-6">
+                                        <div className="col-md-12">
                                             <label className="form-label small text-muted text-uppercase fw-bold">Área Destino</label>
                                             <select
                                                 className="form-select"
@@ -491,7 +461,6 @@ const MesaDeAyuda = () => {
                                                 value={newTicket.id_area}
                                                 onChange={(e) => {
                                                     setNewTicket({ ...newTicket, id_area: e.target.value })
-                                                    filteredConsultores();
                                                 }}
                                             >
                                                 <option value="">Seleccione...</option>
@@ -499,22 +468,6 @@ const MesaDeAyuda = () => {
                                                     const val = a.id_area || a;
                                                     const label = a.nombre || a;
                                                     return <option key={val} value={val}>{label}</option>
-                                                })}
-                                            </select>
-                                        </div>
-                                        <div className="col-md-6">
-                                            <label className="form-label small text-muted text-uppercase fw-bold">Consultor Asignado</label>
-                                            <select
-                                                className="form-select"
-                                                required
-                                                value={newTicket.consultor}
-                                                onChange={(e) => setNewTicket({ ...newTicket, consultor: e.target.value })}
-                                            >
-                                                <option value="">Seleccione...</option>
-                                                {consultores.map((c, i) => {
-                                                    const val = c.id_usuario || c.id_consultor || c.correo || c.nombre || c;
-                                                    const label = c.nombre || c.correo || c;
-                                                    return <option key={val || i} value={val}>{label}</option>
                                                 })}
                                             </select>
                                         </div>
