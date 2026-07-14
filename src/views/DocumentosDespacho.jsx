@@ -20,9 +20,15 @@ const DocumentosDespacho = () => {
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todos');
+  const [selectedYear, setSelectedYear] = useState('Todos');
+  const [selectedMonth, setSelectedMonth] = useState('Todos');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
-  const [sortConfig, setSortConfig] = useState({ key: 'fecha', direction: 'desc' });
+  const [sortConfig, setSortConfig] = useState({ key: 'fecha_hora_insercion', direction: 'desc' });
+  const [allAnios, setAllAnios] = useState([]);
+  const meses = [
+    'Todos', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+  ];
 
   // EFECTO PRINCIPAL: Se dispara cada vez que cambia el ID o los catálogos del contexto
   useEffect(() => {
@@ -32,6 +38,19 @@ const DocumentosDespacho = () => {
     }
   }, [razonSocialId, contextLoading, catalogs]);
 
+  useEffect(() => {
+    getAllAnios();
+  }, []);
+
+  const getAllAnios = async () => {
+    try {
+      const anios = await ApiService.getAllAnios();
+      setAllAnios([{ id_año: 'Todos', anio: 'Todos los años' }, ...anios]);
+    } catch (error) {
+      console.error("Error al obtener los años:", error);
+    }
+  }
+
   const handleRefresh = async () => {
     setLoading(true);
     await refreshAllDocs(); // Limpia caches y refresca notificaciones
@@ -40,26 +59,13 @@ const DocumentosDespacho = () => {
   };
 
   const loadInitialData = async (force = false) => {
-    // Mapeo de IDs de área a nombres de tabla base
-    const areaToTableMap = {
-      'a5824gr': 'documentos_contabilidad',
-      '8dg687d': 'documentos_finanzas',
-      'v58468s': 'documentos_impuestos',
-      'f248g6s': 'documentos_nomina',
-      '3frws634': 'documentos_tesoreria',
-      '2fesa584s': 'documentos_administracion',
-      '1de53684': 'documentos_legal',
-      '25sw3a5': 'documentos_proyectos_especiales'
-    };
-
-    // Filtramos y transformamos al formato de tablas de despacho (documentos_ent_akbal_...)
+    // Filtramos y transformamos al formato de tablas de despacho (documentos_ent_akbal_...) basados en el nombre del área
     const tablas = (catalogs?.areas || [])
-      .map(area => {
-        const baseTable = areaToTableMap[area.id_area];
-        return baseTable ? baseTable.replace('documentos_', 'documentos_ent_akbal_') : null;
-      })
+      .map(area => `documentos_ent_akbal_${area.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(" ").join("_")}`)
       .filter(Boolean);
 
+    console.log("Áreas desde catálogos (DocumentosDespacho):", catalogs?.areas);
+    console.log("Tablas generadas (DocumentosDespacho):", tablas);
 
 
     try {
@@ -122,8 +128,10 @@ const DocumentosDespacho = () => {
   };
 
   const handleView = (file) => {
-    const viewUrl = `https://drive.google.com/file/d/${file.id}/view`;
-    window.open(viewUrl, '_blank');
+    console.log("Vista de archivo:", file);
+    const viewUrl = file.url_drive;
+    console.log("URL de vista:", viewUrl);
+    window.open(viewUrl);
     // Registramos que fue visto en segundo plano
     markAsViewed(file.id, file.idRegistroReal);
   };
@@ -132,6 +140,12 @@ const DocumentosDespacho = () => {
     let result = docs;
     if (selectedCategory !== 'Todos') {
       result = result.filter(doc => doc.area === selectedCategory);
+    }
+    if (selectedYear !== 'Todos') {
+      result = result.filter(doc => doc.anio?.toString() === selectedYear?.toString());
+    }
+    if (selectedMonth !== 'Todos') {
+      result = result.filter(doc => doc.mes?.toString() === selectedMonth?.toString());
     }
     if (searchTerm) {
       const lowSearch = searchTerm.toLowerCase();
@@ -144,12 +158,12 @@ const DocumentosDespacho = () => {
     return [...result].sort((a, b) => {
       let aVal = a[sortConfig.key];
       let bVal = b[sortConfig.key];
-      if (sortConfig.key === 'fecha') { aVal = new Date(aVal); bVal = new Date(bVal); }
+      if (sortConfig.key === 'fecha_hora_insercion') { aVal = new Date(aVal); bVal = new Date(bVal); }
       if (aVal < bVal) return sortConfig.direction === 'asc' ? -1 : 1;
       if (aVal > bVal) return sortConfig.direction === 'asc' ? 1 : -1;
       return 0;
     });
-  }, [docs, selectedCategory, searchTerm, sortConfig]);
+  }, [docs, selectedCategory, selectedYear, selectedMonth, searchTerm, sortConfig]);
 
   const totalItems = filteredAndSortedDocs.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
@@ -183,18 +197,53 @@ const DocumentosDespacho = () => {
       </div>
 
       <div className="card-custom">
-        <div className="mb-4">
-          <div className="category-filters d-flex flex-wrap gap-2">
-            {userAreas.map(cat => (
-              <button
-                key={cat}
-                className={`btn btn-sm ${selectedCategory === cat ? 'btn-warning shadow-sm' : 'btn-outline-secondary border-0'}`}
-                onClick={() => { setSelectedCategory(cat); setCurrentPage(1); }}
-                style={selectedCategory === cat ? { backgroundColor: 'var(--akbal-gold)', borderColor: 'var(--akbal-gold)', color: 'white' } : {}}
+        <div className="mb-4 d-flex flex-column gap-3">
+          <div>
+            <small className="text-muted d-block mb-2 fw-medium">Filtrar por Área:</small>
+            <div className="category-filters d-flex flex-wrap gap-2">
+              {userAreas.map(cat => (
+                <button
+                  key={cat}
+                  className={`btn btn-sm ${selectedCategory === cat ? 'btn-warning shadow-sm' : 'btn-outline-secondary border-0'}`}
+                  onClick={() => { setSelectedCategory(cat); setCurrentPage(1); }}
+                  style={selectedCategory === cat ? { backgroundColor: 'var(--akbal-gold)', borderColor: 'var(--akbal-gold)', color: 'white' } : {}}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <small className="text-muted d-block mb-2 fw-medium">Carpetas por Año (Año del Documento):</small>
+            <div className="d-flex flex-wrap gap-2 align-items-center">
+              <select
+                className="form-select form-select-sm"
+                style={{ width: 'auto' }}
+                value={selectedYear || ''}
+                onChange={(e) => { setSelectedYear(e.target.value); setCurrentPage(1); }}
               >
-                {cat}
-              </button>
-            ))}
+                <option value="" disabled>Selecciona un año</option>
+                {allAnios.map(year => (
+                  <option key={year.id_año} value={year.id_año}>
+                    {year.anio}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                className="form-select form-select-sm"
+                style={{ width: 'auto' }}
+                value={selectedMonth || 'Todos'}
+                onChange={(e) => { setSelectedMonth(e.target.value); setCurrentPage(1); }}
+              >
+                {meses.map((mes) => (
+                  <option key={mes} value={mes}>
+                    {mes}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
@@ -239,6 +288,9 @@ const DocumentosDespacho = () => {
                 <th className="border-0" onClick={() => requestSort('nombre')} style={{ cursor: 'pointer' }}>
                   NOMBRE ARCHIVO {sortConfig.key === 'nombre' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
                 </th>
+                <th className="border-0">
+                  AÑO DOCUMENTO
+                </th>
                 <th className="border-0" onClick={() => requestSort('fecha')} style={{ cursor: 'pointer' }}>
                   FECHA CARGA {sortConfig.key === 'fecha' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
                 </th>
@@ -252,6 +304,7 @@ const DocumentosDespacho = () => {
                     <td className="ps-3"><div className="skeleton-box" style={{ width: '80px', height: '24px' }}></div></td>
                     <td><div className="skeleton-box" style={{ width: '120px', height: '18px' }}></div></td>
                     <td><div className="d-flex align-items-center"><div className="skeleton-box me-3" style={{ width: '36px', height: '36px', borderRadius: '8px' }}></div><div className="skeleton-box" style={{ width: '180px', height: '18px' }}></div></div></td>
+                    <td><div className="skeleton-box" style={{ width: '80px', height: '18px' }}></div></td>
                     <td><div className="skeleton-box" style={{ width: '100px', height: '18px' }}></div></td>
                     <td className="text-center"><div className="d-flex gap-2 justify-content-center"><div className="skeleton-box" style={{ width: '32px', height: '32px', borderRadius: '50%' }}></div><div className="skeleton-box" style={{ width: '32px', height: '32px', borderRadius: '50%' }}></div></div></td>
                   </tr>
@@ -276,6 +329,11 @@ const DocumentosDespacho = () => {
                     </td>
                     <td className="text-secondary small"><i className="bi bi-calendar3 me-2"></i>
                       <span className="badge bg-light text-dark border ms-2" style={{ fontSize: '0.65rem' }}>
+                        {allAnios.find(elemento => elemento.id_año === doc.anio)?.anio}-{doc.mes}
+                      </span>
+                    </td>
+                    <td className="text-secondary small"><i className="bi bi-calendar3 me-2"></i>
+                      <span className="badge bg-light text-dark border ms-2" style={{ fontSize: '0.65rem' }}>
                         {new Date(doc.fecha).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' })}
                       </span>
                     </td>
@@ -287,7 +345,7 @@ const DocumentosDespacho = () => {
                   </tr>
                 ))
               ) : (
-                <tr><td colSpan="5" className="text-center py-5 text-muted">No se encontraron documentos.</td></tr>
+                <tr><td colSpan="6" className="text-center py-5 text-muted">No se encontraron documentos.</td></tr>
               )}
             </tbody>
           </table>

@@ -66,13 +66,20 @@ const Dashboard = () => {
             navigate('/noticias');
         }
     };
-
     const handleViewDoc = (doc) => {
+        console.log("Vista de archivo:", doc);
+        const viewUrl = doc.url_drive;
+        console.log("URL de vista:", viewUrl);
+        window.open(viewUrl);
+        // Registramos que fue visto en segundo plano
+       markAsViewed(doc.id, doc.id_registro || doc.idRegistroReal);
+    };
+    /*const handleViewDoc = (doc) => {
         const viewUrl = `https://drive.google.com/file/d/${doc.id}/view`;
         window.open(viewUrl, '_blank');
         // Registramos que fue visto en segundo plano
         markAsViewed(doc.id, doc.id_registro || doc.idRegistroReal);
-    };
+    };*/
 
     return (
         <div className="view-section">
@@ -90,8 +97,8 @@ const Dashboard = () => {
                         <div className="list-group list-group-flush">
                             {recentDocuments.length > 0 ? (
                                 recentDocuments.slice(0, 5).map((doc) => (
-                                    <div 
-                                        key={doc.id} 
+                                    <div
+                                        key={doc.id}
                                         className="list-group-item border-0 px-0 py-2 d-flex align-items-center"
                                         style={{ cursor: 'pointer' }}
                                         onClick={() => handleViewDoc(doc)}

@@ -10,6 +10,7 @@ import DocumentosDespacho from './views/DocumentosDespacho';
 import AccessDenied from './views/AccessDenied';
 import MesaDeAyuda from './views/MesaDeAyuda';
 import EncuestaSatisfaccion from './views/EncuestaSatisfaccion';
+import AniosDocs from './views/DocumentsFolderYear';
 import { useApp } from './context/AppContext';
 import './App.css';
 
@@ -47,6 +48,7 @@ function App() {
     if (location.pathname === '/noticias') return 'Noticias y Avisos';
     if (location.pathname === '/documentos-despacho') return 'Documentos del Despacho';
     if (location.pathname === '/documentos') return 'Mis Documentos';
+    
     if (location.pathname.startsWith('/documentos/')) return 'Documentos de Razón Social';
     if (location.pathname === '/mesa-de-ayuda') return 'Mesa de Ayuda';
     return 'AkbalNet';
@@ -99,6 +101,11 @@ function App() {
             <Route path="/documentos/:razonSocialId" element={<Documents />} />
             <Route path="/documentos-despacho" element={<DocumentosDespacho />} />
             <Route path="/documentos-despacho/:razonSocialId" element={<DocumentosDespacho />} />
+            
+            <Route path="/documentos_carpeta" element={<AniosDocs/>} />
+            <Route path="/documentos_carpeta/:razonSocialId" element={<AniosDocs/>} />
+            
+            <Route path="/documentos/:razonSocialId" element={<Documents />} />
             <Route path="/mesa-de-ayuda" element={<MesaDeAyuda />} />
             <Route path="/encuesta-satisfaccion" element={<EncuestaSatisfaccion />} />
           </Routes>

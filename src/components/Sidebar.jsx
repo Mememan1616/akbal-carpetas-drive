@@ -224,6 +224,8 @@ const Sidebar = ({ isOpen, onClose }) => {
                         </div>
                     )}
                 </div>
+
+
             </div>
 
             {/* --- SECCIÓN DE SUBIDAS EN SEGUNDO PLANO --- */}

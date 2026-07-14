@@ -412,16 +412,16 @@ h6 {
 }
 
 .bg-pdf {
-  background: #FEF2F2;
+  background: #ffcaca;
   color: #DC2626;
 }
 
 .bg-xls {
-  background: #F0FDF4;
+  background: #befad0;
   color: #16A34A;
 }
 .bg-word {
-  background: #FEF2F2;
+  background: #cbf3ff;
   color: #0b03e6;
 }
 
@@ -432,6 +432,10 @@ h6 {
 .bg-light{
   background: #F0FDF4;
   color: #3a3b3b;
+}
+.bg-folder{
+  background: #fff8cd;
+  color: #ffdd1a;
 }
 
 /* Responsivo */

@@ -42,6 +42,7 @@ export const AppProvider = ({ children }) => {
       png: { icon: 'bi-file-earmark-image', bg: 'bg-img' },
       jpg: { icon: 'bi-file-earmark-image', bg: 'bg-img' },
       jpeg: { icon: 'bi-file-earmark-image', bg: 'bg-img' },
+      folder: { icon: 'bi bi-folder', bg: 'bg-folder' },
       default: { icon: 'bi-file-earmark-text', bg: 'bg-light', color: '#6c757d' }
     };
     const config = iconConfig[cleanType] || iconConfig.default;
@@ -56,23 +57,12 @@ export const AppProvider = ({ children }) => {
 
     if (razonesSocialesId.length === 0) return;
 
-    const areaToTableMap = {
-      'a5824gr': 'documentos_contabilidad',
-      '8dg687d': 'documentos_finanzas',
-      'v58468s': 'documentos_impuestos',
-      'f248g6s': 'documentos_nomina',
-      '3frws634': 'documentos_tesoreria',
-      '2fesa584s': 'documentos_administracion',
-      '1de53684': 'documentos_legal',
-      '25sw3a5': 'documentos_proyectos_especiales'
-    };
-
     const tablas = (catalogsData?.areas || [])
-      .map(area => {
-        const baseTable = areaToTableMap[area.id_area];
-        return baseTable ? baseTable.replace('documentos_', 'documentos_ent_akbal_') : null;
-      })
+      .map(area => `documentos_ent_akbal_${area.nombre.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(" ").join("_")}`)
       .filter(Boolean);
+
+    console.log("Áreas desde catálogos (Recent Documents):", catalogsData?.areas);
+    console.log("Tablas generadas (Recent Documents):", tablas);
 
     if (tablas.length === 0) return;
 
@@ -90,6 +80,7 @@ export const AppProvider = ({ children }) => {
           fecha: doc.fecha,
           tipo: doc.tipo_documento,
           style: getIconStyle(doc.tipo_documento),
+          url_drive: doc.url_drive,
           visto: doc.visto
         })) : [];
       } catch (err) {
@@ -250,9 +241,11 @@ export const AppProvider = ({ children }) => {
       razonSocialId: doc.razonSocialId || '',
       nombre: doc.nombre,
       fecha: doc.fecha,
+      anio: doc.anio,
+      mes: doc.mes,
       tipo: doc.tipo_documento,
       style: getIconStyle(doc.tipo_documento),
-      visto: doc.visto // Añadimos la propiedad visto
+      
     }));
 
     setCachedDocs(prev => ({ ...prev, [cacheKey]: data }));
@@ -266,7 +259,6 @@ export const AppProvider = ({ children }) => {
     const result = await ApiService.getDespachoDocuments(razonSocialIdList, tableName);
     const data = result.map(doc => ({
       id: doc.id,
-      rutaAppsheet: doc.rutaAppsheet,
       servicio: doc.servicio,
       area: doc.area,
       subservicio: doc.subservicio,
@@ -274,9 +266,12 @@ export const AppProvider = ({ children }) => {
       razonSocialId: doc.razonSocialId || '',
       nombre: doc.nombre,
       fecha: doc.fecha,
+      anio: doc.anio,
+      mes: doc.mes,
       tipo: doc.tipo_documento,
       style: getIconStyle(doc.tipo_documento),
       idRegistroReal: doc.idRegistroReal,
+      url_drive: doc.url_drive,
       visto: doc.visto // Añadimos la propiedad visto
     }));
 
@@ -389,7 +384,7 @@ export const AppProvider = ({ children }) => {
           ApiService.getCatalogs(),
           ApiService.getImageOfClient()
         ]);
-
+        console.log('Catalogos obtenidos:', catalogsData);
         setCatalogs(catalogsData);
         setImageCliente(clientImage);
 

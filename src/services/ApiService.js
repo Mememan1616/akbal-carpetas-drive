@@ -118,7 +118,10 @@ const runGoogle = (serverFunction, params) => {
             if (params.action === 'getDocuments') {
                 // Simular respuesta según RS
                 return resolve([
-                    { id: '1', servicio: 'Contabilidad', subservicio: 'Estados Financieros', nombre: 'Balance_2024.pdf', fecha: '2024-12-01', tipo: 'pdf', url: '#', downloadUrl: '#' }
+                    { id: '1', servicio: 'Contabilidad', subservicio: 'Estados Financieros', nombre: 'Balance_2024.pdf', 
+                        fecha_hora_insercion: '2024-12-01', tipo: 'pdf', url: '#', downloadUrl: '#' , anio:"2"},
+                    { id: '1', servicio: 'Contabilidad', subservicio: 'Estados Financieros', nombre: 'Prueba.pdf', 
+                        fecha_hora_insercion: '2025-12-01', tipo: 'pdf', url: '#', downloadUrl: '#', anio: "1" },
                 ]);
             }
 
